@@ -13,6 +13,7 @@ import {
   SignMessageDAError,
   SignTransactionDAError,
   SignerSolana,
+  TransactionResolutionContext,
 } from "@ledgerhq/device-signer-kit-solana";
 import { DeviceActionStatus, DeviceManagementKit } from "@ledgerhq/device-management-kit";
 import bs58 from "bs58";
@@ -142,7 +143,7 @@ export class DmkSignerSol implements SolanaSigner {
     resolution?: Resolution | undefined,
   ): Promise<SolanaSignature> {
     const { observable } = this.dmkSigner.signTransaction(path, txBuffer, {
-      transactionResolutionContext: resolution,
+      transactionResolutionContext: resolution as TransactionResolutionContext,
       skipOpenApp: true,
     });
     return new Promise<SolanaSignature>((resolve, reject) => {

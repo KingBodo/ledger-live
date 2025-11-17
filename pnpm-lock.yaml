@@ -16,26 +16,26 @@ catalogs:
       specifier: 1.4.0
       version: 1.4.0
     '@ledgerhq/device-management-kit':
-      specifier: 0.13.0
-      version: 0.13.0
+      specifier: 0.0.0-refresher-intent-queue-1-20260120092737
+      version: 0.0.0-refresher-intent-queue-1-20260120092737
     '@ledgerhq/device-signer-kit-ethereum':
-      specifier: 1.9.4
-      version: 1.9.4
+      specifier: 0.0.0-refresher-intent-queue-1-20260120092737
+      version: 0.0.0-refresher-intent-queue-1-20260120092737
     '@ledgerhq/device-signer-kit-solana':
-      specifier: 1.5.1
-      version: 1.5.1
+      specifier: 0.0.0-refresher-intent-queue-1-20260120092737
+      version: 0.0.0-refresher-intent-queue-1-20260120092737
     '@ledgerhq/device-transport-kit-react-native-ble':
-      specifier: 1.3.1
-      version: 1.3.1
+      specifier: 0.0.0-refresher-intent-queue-1-20260120092737
+      version: 0.0.0-refresher-intent-queue-1-20260120092737
     '@ledgerhq/device-transport-kit-react-native-hid':
-      specifier: 1.0.2
-      version: 1.0.2
+      specifier: 0.0.0-refresher-intent-queue-1-20260120092737
+      version: 0.0.0-refresher-intent-queue-1-20260120092737
     '@ledgerhq/device-transport-kit-speculos':
-      specifier: 1.1.2
-      version: 1.1.2
+      specifier: 0.0.0-refresher-intent-queue-1-20260120092737
+      version: 0.0.0-refresher-intent-queue-1-20260120092737
     '@ledgerhq/device-transport-kit-web-hid':
-      specifier: 1.2.2
-      version: 1.2.2
+      specifier: 0.0.0-refresher-intent-queue-1-20260120092737
+      version: 0.0.0-refresher-intent-queue-1-20260120092737
     '@ledgerhq/lumen-design-core':
       specifier: 0.0.42
       version: 0.0.42
@@ -46,8 +46,8 @@ catalogs:
       specifier: 0.0.54
       version: 0.0.54
     '@ledgerhq/speculos-device-controller':
-      specifier: 0.2.1
-      version: 0.2.1
+      specifier: 0.0.0-refresher-intent-queue-1-20260120092737
+      version: 0.0.0-refresher-intent-queue-1-20260120092737
     '@playwright/test':
       specifier: 1.51.1
       version: 1.51.1
@@ -290,7 +290,7 @@ overrides:
   remove-flow-types-loader>loader-utils: '*'
   '@ledgerhq/devices': workspace:*
   '@ledgerhq/hw-transport': workspace:*
-  '@ledgerhq/context-module': 1.11.1
+  '@ledgerhq/context-module': 0.0.0-refresher-intent-queue-1-20260120092737
   tslib: 2.6.2
   '@ethersproject/providers>ws': 7.5.10
   elliptic: 6.6.1
@@ -1280,10 +1280,10 @@ importers:
         version: link:../../libs/ledgerjs/packages/cryptoassets
       '@ledgerhq/device-management-kit':
         specifier: 'catalog:'
-        version: 0.13.0(rxjs@7.8.2)
+        version: 0.0.0-refresher-intent-queue-1-20260120092737(rxjs@7.8.2)
       '@ledgerhq/device-transport-kit-react-native-hid':
         specifier: 'catalog:'
-        version: 1.0.2(@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2))(react-native@0.79.7(patch_hash=461d44d8d4f5eecdc7a3b2b8cc6a48cfbe0c4a73d6d130be09381aba6618e877)(@babel/core@7.28.5)(@react-native-community/cli@18.0.1(typescript@5.4.3))(@types/react@19.0.14)(react@19.0.0))(rxjs@7.8.2)
+        version: 0.0.0-refresher-intent-queue-1-20260120092737(@ledgerhq/device-management-kit@0.0.0-refresher-intent-queue-1-20260120092737(rxjs@7.8.2))(react-native@0.79.7(patch_hash=461d44d8d4f5eecdc7a3b2b8cc6a48cfbe0c4a73d6d130be09381aba6618e877)(@babel/core@7.28.5)(@react-native-community/cli@18.0.1(typescript@5.4.3))(@types/react@19.0.14)(react@19.0.0))(rxjs@7.8.2)
       '@ledgerhq/devices':
         specifier: workspace:*
         version: link:../../libs/ledgerjs/packages/devices
@@ -5100,7 +5100,7 @@ importers:
         version: link:../live-dmk-speculos
       '@ledgerhq/speculos-device-controller':
         specifier: 'catalog:'
-        version: 0.2.1
+        version: 0.0.0-refresher-intent-queue-1-20260120092737(rxjs@7.8.2)
       '@ledgerhq/types-devices':
         specifier: workspace:^
         version: link:../ledgerjs/packages/types-devices
@@ -5940,7 +5940,7 @@ importers:
         version: link:../device-core
       '@ledgerhq/device-management-kit':
         specifier: 'catalog:'
-        version: 0.13.0(rxjs@7.8.2)
+        version: 0.0.0-refresher-intent-queue-1-20260120092737(rxjs@7.8.2)
       '@ledgerhq/devices':
         specifier: workspace:*
         version: link:../ledgerjs/packages/devices
@@ -6066,7 +6066,7 @@ importers:
         version: link:../ledgerjs/packages/logs
       '@ledgerhq/speculos-device-controller':
         specifier: 'catalog:'
-        version: 0.2.1(@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2))
+        version: 0.0.0-refresher-intent-queue-1-20260120092737(rxjs@7.8.2)
       '@ledgerhq/speculos-transport':
         specifier: workspace:^
         version: link:../speculos-transport
@@ -7057,7 +7057,7 @@ importers:
     dependencies:
       '@ledgerhq/device-management-kit':
         specifier: 'catalog:'
-        version: 0.13.0
+        version: 0.0.0-refresher-intent-queue-1-20260120092737
       '@ledgerhq/errors':
         specifier: workspace:^
         version: link:../errors
@@ -8807,10 +8807,10 @@ importers:
     dependencies:
       '@ledgerhq/device-management-kit':
         specifier: 'catalog:'
-        version: 0.13.0(rxjs@7.8.2)
+        version: 0.0.0-refresher-intent-queue-1-20260120092737(rxjs@7.8.2)
       '@ledgerhq/device-transport-kit-web-hid':
         specifier: 'catalog:'
-        version: 1.2.2(@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2))(rxjs@7.8.2)
+        version: 0.0.0-refresher-intent-queue-1-20260120092737(@ledgerhq/device-management-kit@0.0.0-refresher-intent-queue-1-20260120092737(rxjs@7.8.2))(rxjs@7.8.2)
       '@ledgerhq/hw-transport':
         specifier: workspace:*
         version: link:../ledgerjs/packages/hw-transport
@@ -8874,10 +8874,10 @@ importers:
     dependencies:
       '@ledgerhq/device-management-kit':
         specifier: 'catalog:'
-        version: 0.13.0(rxjs@7.8.2)
+        version: 0.0.0-refresher-intent-queue-1-20260120092737(rxjs@7.8.2)
       '@ledgerhq/device-transport-kit-react-native-ble':
         specifier: 'catalog:'
-        version: 1.3.1(@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2))(react-native-ble-plx@3.4.0(react-native@0.79.7(patch_hash=461d44d8d4f5eecdc7a3b2b8cc6a48cfbe0c4a73d6d130be09381aba6618e877)(@react-native-community/cli@15.1.0(typescript@5.4.3))(react@18.3.1))(react@18.3.1))(react-native@0.79.7(patch_hash=461d44d8d4f5eecdc7a3b2b8cc6a48cfbe0c4a73d6d130be09381aba6618e877)(@react-native-community/cli@15.1.0(typescript@5.4.3))(react@18.3.1))(rxjs@7.8.2)
+        version: 0.0.0-refresher-intent-queue-1-20260120092737(@ledgerhq/device-management-kit@0.0.0-refresher-intent-queue-1-20260120092737(rxjs@7.8.2))(react-native-ble-plx@3.4.0(react-native@0.79.7(patch_hash=461d44d8d4f5eecdc7a3b2b8cc6a48cfbe0c4a73d6d130be09381aba6618e877)(@react-native-community/cli@15.1.0(typescript@5.4.3))(react@18.3.1))(react@18.3.1))(react-native@0.79.7(patch_hash=461d44d8d4f5eecdc7a3b2b8cc6a48cfbe0c4a73d6d130be09381aba6618e877)(@react-native-community/cli@15.1.0(typescript@5.4.3))(react@18.3.1))(rxjs@7.8.2)
       '@ledgerhq/devices':
         specifier: workspace:*
         version: link:../ledgerjs/packages/devices
@@ -8902,7 +8902,7 @@ importers:
     devDependencies:
       '@ledgerhq/device-transport-kit-react-native-hid':
         specifier: 'catalog:'
-        version: 1.0.2(@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2))(react-native@0.79.7(patch_hash=461d44d8d4f5eecdc7a3b2b8cc6a48cfbe0c4a73d6d130be09381aba6618e877)(@react-native-community/cli@15.1.0(typescript@5.4.3))(react@18.3.1))(rxjs@7.8.2)
+        version: 0.0.0-refresher-intent-queue-1-20260120092737(@ledgerhq/device-management-kit@0.0.0-refresher-intent-queue-1-20260120092737(rxjs@7.8.2))(react-native@0.79.7(patch_hash=461d44d8d4f5eecdc7a3b2b8cc6a48cfbe0c4a73d6d130be09381aba6618e877)(@react-native-community/cli@15.1.0(typescript@5.4.3))(react@18.3.1))(rxjs@7.8.2)
       '@testing-library/dom':
         specifier: 'catalog:'
         version: 10.4.1
@@ -8978,7 +8978,7 @@ importers:
     devDependencies:
       '@ledgerhq/device-management-kit':
         specifier: 'catalog:'
-        version: 0.13.0(rxjs@7.8.2)
+        version: 0.0.0-refresher-intent-queue-1-20260120092737(rxjs@7.8.2)
       '@testing-library/dom':
         specifier: 'catalog:'
         version: 10.4.1
@@ -9023,10 +9023,10 @@ importers:
     dependencies:
       '@ledgerhq/device-management-kit':
         specifier: 'catalog:'
-        version: 0.13.0(rxjs@7.8.2)
+        version: 0.0.0-refresher-intent-queue-1-20260120092737(rxjs@7.8.2)
       '@ledgerhq/device-transport-kit-speculos':
         specifier: 'catalog:'
-        version: 1.1.2(@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2))(rxjs@7.8.2)
+        version: 0.0.0-refresher-intent-queue-1-20260120092737(@ledgerhq/device-management-kit@0.0.0-refresher-intent-queue-1-20260120092737(rxjs@7.8.2))(rxjs@7.8.2)
       '@ledgerhq/hw-transport':
         specifier: workspace:*
         version: link:../ledgerjs/packages/hw-transport
@@ -9038,7 +9038,7 @@ importers:
         version: link:../ledgerjs/packages/logs
       '@ledgerhq/speculos-device-controller':
         specifier: 'catalog:'
-        version: 0.2.1(@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2))
+        version: 0.0.0-refresher-intent-queue-1-20260120092737(rxjs@7.8.2)
     devDependencies:
       '@testing-library/dom':
         specifier: 'catalog:'
@@ -9156,11 +9156,11 @@ importers:
         specifier: workspace:^
         version: link:../coin-modules/coin-aleo
       '@ledgerhq/context-module':
-        specifier: 1.11.1
-        version: 1.11.1(@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2))
+        specifier: 0.0.0-refresher-intent-queue-1-20260120092737
+        version: 0.0.0-refresher-intent-queue-1-20260120092737(@ledgerhq/device-management-kit@0.0.0-refresher-intent-queue-1-20260120092737(rxjs@7.8.2))
       '@ledgerhq/device-management-kit':
         specifier: 'catalog:'
-        version: 0.13.0(rxjs@7.8.2)
+        version: 0.0.0-refresher-intent-queue-1-20260120092737(rxjs@7.8.2)
       '@ledgerhq/errors':
         specifier: workspace:^
         version: link:../ledgerjs/packages/errors
@@ -9254,14 +9254,14 @@ importers:
         specifier: workspace:^
         version: link:../coin-modules/coin-evm
       '@ledgerhq/context-module':
-        specifier: 1.11.1
-        version: 1.11.1(@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2))
+        specifier: 0.0.0-refresher-intent-queue-1-20260120092737
+        version: 0.0.0-refresher-intent-queue-1-20260120092737(@ledgerhq/device-management-kit@0.0.0-refresher-intent-queue-1-20260120092737(rxjs@7.8.2))
       '@ledgerhq/device-management-kit':
         specifier: 'catalog:'
-        version: 0.13.0(rxjs@7.8.2)
+        version: 0.0.0-refresher-intent-queue-1-20260120092737(rxjs@7.8.2)
       '@ledgerhq/device-signer-kit-ethereum':
         specifier: 'catalog:'
-        version: 1.9.4(@ledgerhq/context-module@1.11.1(@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2)))(@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2))
+        version: 0.0.0-refresher-intent-queue-1-20260120092737(@ledgerhq/context-module@0.0.0-refresher-intent-queue-1-20260120092737(@ledgerhq/device-management-kit@0.0.0-refresher-intent-queue-1-20260120092737(rxjs@7.8.2)))(@ledgerhq/device-management-kit@0.0.0-refresher-intent-queue-1-20260120092737(rxjs@7.8.2))
       '@ledgerhq/errors':
         specifier: workspace:^
         version: link:../ledgerjs/packages/errors
@@ -9307,10 +9307,10 @@ importers:
         version: link:../coin-modules/coin-solana
       '@ledgerhq/device-management-kit':
         specifier: 'catalog:'
-        version: 0.13.0(rxjs@7.8.2)
+        version: 0.0.0-refresher-intent-queue-1-20260120092737(rxjs@7.8.2)
       '@ledgerhq/device-signer-kit-solana':
         specifier: 'catalog:'
-        version: 1.5.1(@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2))(typescript@5.4.3)
+        version: 0.0.0-refresher-intent-queue-1-20260120092737(@ledgerhq/device-management-kit@0.0.0-refresher-intent-queue-1-20260120092737(rxjs@7.8.2))(typescript@5.4.3)
       '@ledgerhq/devices':
         specifier: workspace:*
         version: link:../ledgerjs/packages/devices
@@ -15404,10 +15404,10 @@ packages:
   '@kwsites/promise-deferred@1.1.1':
     resolution: {integrity: sha512-GaHYm+c0O9MjZRu0ongGBRbinu8gVAMd2UZjji6jVmqKtZluZnptXGWhz1E8j8D2HJ3f/yMxKAUC0b+57wncIw==}
 
-  '@ledgerhq/context-module@1.11.1':
-    resolution: {integrity: sha512-qaWVLOlI7FMJ9e1QWmzT+CydcIFnW3fqXIuchVYYKMuf8nsCB1x21NTp4jWmK1Fu8IphYgCYDPU/O7sqdTf+JA==}
+  '@ledgerhq/context-module@0.0.0-refresher-intent-queue-1-20260120092737':
+    resolution: {integrity: sha512-v4NnKEDyLzYwWQ3pUtcqc33FOjdxH5YrxNUl6t5a898wjCgqGRCz23LDnd68oZDFQuJ6FZC7TMsrshvSKNdPxQ==}
     peerDependencies:
-      '@ledgerhq/device-management-kit': ^0.13.0
+      '@ledgerhq/device-management-kit': 0.0.0-refresher-intent-queue-1-20260120092737
 
   '@ledgerhq/crypto-icons@1.4.0':
     resolution: {integrity: sha512-ol1WC43B0bOt6bF2pw/JB2c4EYju3aDmju9ErehpnYOY6qtGXlo4gHL6DSsyMn4N8KrvUcJbbBZ4kbq76yUHEg==}
@@ -15427,47 +15427,47 @@ packages:
   '@ledgerhq/cryptoassets-evm-signatures@13.5.2':
     resolution: {integrity: sha512-OjjzuiMMEIYEbXeueJB6mXwlvYhru28b43buAVOeggZ2XmdlT0kBvt7Cjn4bDPqff/glWR7vQdytIr7b77m2EQ==}
 
-  '@ledgerhq/device-management-kit@0.13.0':
-    resolution: {integrity: sha512-pNnbjII88Kmk6RtDzzwoCmUDuHYtw+EyWti9Al5VcPnBRximC34+UnzANHPBA0uegQmRigZJKdLVmH4lwSTxEQ==}
+  '@ledgerhq/device-management-kit@0.0.0-refresher-intent-queue-1-20260120092737':
+    resolution: {integrity: sha512-lPuGaQ6cRNLDGNYcisQpAhFY5a4HskLdiJT0+oFFYliiaL/RUaPqIwyo+hJRobRfC+t+bMvxI7hcDHslBmGfBQ==}
     peerDependencies:
       rxjs: 7.8.2
 
-  '@ledgerhq/device-signer-kit-ethereum@1.9.4':
-    resolution: {integrity: sha512-pKQyg7SDYfP07530PYTQCMyM3bVMLU6f15A/Zp7CgKS+tW1tSXmIZw02//iPbbTZv+giczLJaSyijx8mqC+iuQ==}
+  '@ledgerhq/device-signer-kit-ethereum@0.0.0-refresher-intent-queue-1-20260120092737':
+    resolution: {integrity: sha512-wejROzoTmlH03rFTA9NfYnBkhD63A2ve1f5r+ll6tlnZGJ029mpyNNIlBdLmsUyCqipE5yIOJHMecgZdAIyRLQ==}
     peerDependencies:
-      '@ledgerhq/context-module': 1.11.1
-      '@ledgerhq/device-management-kit': ^0.13.0
+      '@ledgerhq/context-module': 0.0.0-refresher-intent-queue-1-20260120092737
+      '@ledgerhq/device-management-kit': 0.0.0-refresher-intent-queue-1-20260120092737
 
-  '@ledgerhq/device-signer-kit-solana@1.5.1':
-    resolution: {integrity: sha512-pKn0zMS07yQa6LyxR8Jp+RYDO5uSXdUno4GLrPHMBbJQiQuWYoCISmnql7vGI+s6N7S5xmDqgPXigy6BuCqwBA==}
+  '@ledgerhq/device-signer-kit-solana@0.0.0-refresher-intent-queue-1-20260120092737':
+    resolution: {integrity: sha512-W44d4r17a91DUMkV59bw0zvF4D4zl1EhXg3zoJTEqB8qCjolGAn/pS2jFVBFCx5YWNzq1vPfwy+CNCizPKszug==}
     peerDependencies:
-      '@ledgerhq/device-management-kit': ^0.13.0
+      '@ledgerhq/device-management-kit': 0.0.0-refresher-intent-queue-1-20260120092737
 
-  '@ledgerhq/device-transport-kit-react-native-ble@1.3.1':
-    resolution: {integrity: sha512-Cy0GYQIAMGq4bu2s4IQgb2QL0KwwATbvYe0qHyLWl+H7fRrD9/l2Lc0kSvDAMNO9Pobj0QpvdG1ELnShB9r7wg==}
+  '@ledgerhq/device-transport-kit-react-native-ble@0.0.0-refresher-intent-queue-1-20260120092737':
+    resolution: {integrity: sha512-6AuIfPuaGgTkrXlFgG1bTcMaIC6h1aWnceMtaXwePfjU0Wtr3bebDBYwZQbwn4bot0GcTjeLdJQtQptp7IW8YA==}
     peerDependencies:
-      '@ledgerhq/device-management-kit': ^0.13.0
+      '@ledgerhq/device-management-kit': 0.0.0-refresher-intent-queue-1-20260120092737
       react-native: '>0.74.1'
       react-native-ble-plx: 3.4.0
       rxjs: 7.8.2
 
-  '@ledgerhq/device-transport-kit-react-native-hid@1.0.2':
-    resolution: {integrity: sha512-Y8VkDEUZqhQW67hA35z6F5qU8HpyhlwPQribqDyQ6rBA9AOEv4OdbTd5xQ6fXwRmXw4tFZiuTjBRZ24+JCL56g==}
+  '@ledgerhq/device-transport-kit-react-native-hid@0.0.0-refresher-intent-queue-1-20260120092737':
+    resolution: {integrity: sha512-soKiWQEawCr6ClSbE2nHFQL1fG6mqk6GNYlKq61WyuBbZdPs9RbZLj2ndGbCVSdHoeNP6uy4Br7o9TPI0VrB7A==}
     peerDependencies:
-      '@ledgerhq/device-management-kit': ^0.13.0
+      '@ledgerhq/device-management-kit': 0.0.0-refresher-intent-queue-1-20260120092737
       react-native: '>0.74.1'
       rxjs: 7.8.2
 
-  '@ledgerhq/device-transport-kit-speculos@1.1.2':
-    resolution: {integrity: sha512-quj33dENI+H6C7MMLYVIvdT+6QlGhyRPELtbc6hAMGLjBeoeY3uU0aY3EoaL4RAEyWXxL0k7KM8uduiwO+txmg==}
+  '@ledgerhq/device-transport-kit-speculos@0.0.0-refresher-intent-queue-1-20260120092737':
+    resolution: {integrity: sha512-ZGsxS0HtE2AthmPXcXH9WxFk/HM5spp0e5ePmD4Ejxr99AMLEWzvk54aPGXKpQjrZPQzgv5ea/avOJ8OgqA++w==}
     peerDependencies:
-      '@ledgerhq/device-management-kit': ^0.13.0
+      '@ledgerhq/device-management-kit': 0.0.0-refresher-intent-queue-1-20260120092737
       rxjs: 7.8.2
 
-  '@ledgerhq/device-transport-kit-web-hid@1.2.2':
-    resolution: {integrity: sha512-Qmc0jpyK4awK/JY6FbAGQCo5DvkR30Bp6N1eZYWPnwcM/JBC0xvRnQ/5CBMPDis1LR2+6n2Yd8uHkGmrTFfnSQ==}
+  '@ledgerhq/device-transport-kit-web-hid@0.0.0-refresher-intent-queue-1-20260120092737':
+    resolution: {integrity: sha512-yciXyQiBz0h3HMURVlGuPuntcicKlF6pZJI7qwRF2gks3q/HboGfP+cmhyoSG+wHS4hj4iwk24Ze4TJa1X7Bww==}
     peerDependencies:
-      '@ledgerhq/device-management-kit': ^0.13.0
+      '@ledgerhq/device-management-kit': 0.0.0-refresher-intent-queue-1-20260120092737
       rxjs: 7.8.2
 
   '@ledgerhq/domain-service@1.2.12':
@@ -15551,15 +15551,13 @@ packages:
     peerDependencies:
       react: ^18.0.0 || ^19.0.0
 
-  '@ledgerhq/signer-utils@1.1.1':
-    resolution: {integrity: sha512-ztzNipkDv5y2/VRT3O76/k8ZWNK7DH9Qu1tCnX2BmIMBFbRj1/yN3hNsMDAXI2UlsPTkYI4ANDY8dx3tfsuvYg==}
+  '@ledgerhq/signer-utils@0.0.0-refresher-intent-queue-1-20260120092737':
+    resolution: {integrity: sha512-UkXrBX1hQE1xqdoZZtntyYm8CpkOPQpkN1HkZY2Gu3L+lM1JvRronScA4V6txpUxUO8R2tigH/Omrqow63dtOQ==}
     peerDependencies:
-      '@ledgerhq/device-management-kit': ^0.13.0
+      '@ledgerhq/device-management-kit': 0.0.0-refresher-intent-queue-1-20260120092737
 
-  '@ledgerhq/speculos-device-controller@0.2.1':
-    resolution: {integrity: sha512-vBZ2KUMerRlFfZ0cI4tZio5RGDCHczfh+8uEOCPC79vsVEkukhlR2zw1ybrvXuxrafqJqlSPmfLCxSe8uo7Rhg==}
-    peerDependencies:
-      '@ledgerhq/device-management-kit': ^0.13.0
+  '@ledgerhq/speculos-device-controller@0.0.0-refresher-intent-queue-1-20260120092737':
+    resolution: {integrity: sha512-/avU2/Pwa5K/ZDHe3LhWr9amx1kREyypNE6U2rqBU892UXJX9PbW0SiiqPHIPEhCbEGbzKyPjUKG0PzxCvBKuw==}
 
   '@ledgerhq/types-live@6.53.1':
     resolution: {integrity: sha512-ukaDDyxg7quBQ0vdoQQjj3ICqiG13gO/rGIO0Jm2nRh/icbLWgxfsI2wX0u0ugJQJ+q/muiX+wJrMJn9EKhEaQ==}
@@ -19785,7 +19783,7 @@ packages:
       metro-react-native-babel-preset: '*'
       react: ^16.8.0 || ^17.0.0 || ^18.0.0
       react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0
-      webpack: '5'
+      webpack: '*'
     peerDependenciesMeta:
       react:
         optional: true
@@ -22396,7 +22394,7 @@ packages:
     resolution: {integrity: sha512-/FQM1EDkTsf63Ub2C6O7GuYFDsSXUwsaZDurV0np41ocwq0jthUAYCmhBX9f+KwlaCgIuWyr/4WlUQUBfKfZog==}
     engines: {node: '>=6'}
     peerDependencies:
-      rxjs: ^5.5.10
+      rxjs: '*'
       zenObservable: '*'
     peerDependenciesMeta:
       rxjs:
@@ -32417,7 +32415,7 @@ packages:
     resolution: {integrity: sha512-kBGxI+MIZGBf4wZhNCWwHkMcVP+kbpmrLWH/SkO0qCKc7D7eSPcxQbfpsmsCo8v2KCBYjuGSou+xTqK44D/jMg==}
     engines: {npm: ^3.0.0}
     peerDependencies:
-      prop-types: ^15.6.1
+      prop-types: '*'
       react: '>=15.0.0'
     peerDependenciesMeta:
       prop-types:
@@ -44645,9 +44643,9 @@ snapshots:
 
   '@kwsites/promise-deferred@1.1.1': {}
 
-  '@ledgerhq/context-module@1.11.1(@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2))':
+  '@ledgerhq/context-module@0.0.0-refresher-intent-queue-1-20260120092737(@ledgerhq/device-management-kit@0.0.0-refresher-intent-queue-1-20260120092737(rxjs@7.8.2))':
     dependencies:
-      '@ledgerhq/device-management-kit': 0.13.0(rxjs@7.8.2)
+      '@ledgerhq/device-management-kit': 0.0.0-refresher-intent-queue-1-20260120092737(rxjs@7.8.2)
       axios: 1.13.2
       crypto-js: 4.2.0
       ethers: 6.15.0
@@ -44704,7 +44702,7 @@ snapshots:
       '@ledgerhq/live-env': 2.4.1
       axios: 1.7.7
 
-  '@ledgerhq/device-management-kit@0.13.0':
+  '@ledgerhq/device-management-kit@0.0.0-refresher-intent-queue-1-20260120092737':
     dependencies:
       '@noble/hashes': 1.8.0
       '@sentry/minimal': 6.19.7
@@ -44722,7 +44720,7 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2)':
+  '@ledgerhq/device-management-kit@0.0.0-refresher-intent-queue-1-20260120092737(rxjs@7.8.2)':
     dependencies:
       '@noble/hashes': 1.8.0
       '@sentry/minimal': 6.19.7
@@ -44741,11 +44739,11 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@ledgerhq/device-signer-kit-ethereum@1.9.4(@ledgerhq/context-module@1.11.1(@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2)))(@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2))':
+  '@ledgerhq/device-signer-kit-ethereum@0.0.0-refresher-intent-queue-1-20260120092737(@ledgerhq/context-module@0.0.0-refresher-intent-queue-1-20260120092737(@ledgerhq/device-management-kit@0.0.0-refresher-intent-queue-1-20260120092737(rxjs@7.8.2)))(@ledgerhq/device-management-kit@0.0.0-refresher-intent-queue-1-20260120092737(rxjs@7.8.2))':
     dependencies:
-      '@ledgerhq/context-module': 1.11.1(@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2))
-      '@ledgerhq/device-management-kit': 0.13.0(rxjs@7.8.2)
-      '@ledgerhq/signer-utils': 1.1.1(@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2))
+      '@ledgerhq/context-module': 0.0.0-refresher-intent-queue-1-20260120092737(@ledgerhq/device-management-kit@0.0.0-refresher-intent-queue-1-20260120092737(rxjs@7.8.2))
+      '@ledgerhq/device-management-kit': 0.0.0-refresher-intent-queue-1-20260120092737(rxjs@7.8.2)
+      '@ledgerhq/signer-utils': 0.0.0-refresher-intent-queue-1-20260120092737(@ledgerhq/device-management-kit@0.0.0-refresher-intent-queue-1-20260120092737(rxjs@7.8.2))
       ethers: 6.15.0
       inversify: 7.5.1(reflect-metadata@0.2.2)
       purify-ts: 2.1.0
@@ -44756,11 +44754,11 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@ledgerhq/device-signer-kit-solana@1.5.1(@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2))(typescript@5.4.3)':
+  '@ledgerhq/device-signer-kit-solana@0.0.0-refresher-intent-queue-1-20260120092737(@ledgerhq/device-management-kit@0.0.0-refresher-intent-queue-1-20260120092737(rxjs@7.8.2))(typescript@5.4.3)':
     dependencies:
-      '@ledgerhq/context-module': 1.11.1(@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2))
-      '@ledgerhq/device-management-kit': 0.13.0(rxjs@7.8.2)
-      '@ledgerhq/signer-utils': 1.1.1(@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2))
+      '@ledgerhq/context-module': 0.0.0-refresher-intent-queue-1-20260120092737(@ledgerhq/device-management-kit@0.0.0-refresher-intent-queue-1-20260120092737(rxjs@7.8.2))
+      '@ledgerhq/device-management-kit': 0.0.0-refresher-intent-queue-1-20260120092737(rxjs@7.8.2)
+      '@ledgerhq/signer-utils': 0.0.0-refresher-intent-queue-1-20260120092737(@ledgerhq/device-management-kit@0.0.0-refresher-intent-queue-1-20260120092737(rxjs@7.8.2))
       '@solana/spl-token': 0.4.14(@solana/web3.js@1.98.4(typescript@5.4.3))(typescript@5.4.3)
       '@solana/web3.js': 1.98.4(typescript@5.4.3)
       bs58: 6.0.0
@@ -44777,9 +44775,9 @@ snapshots:
       - typescript
       - utf-8-validate
 
-  '@ledgerhq/device-transport-kit-react-native-ble@1.3.1(@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2))(react-native-ble-plx@3.4.0(react-native@0.79.7(patch_hash=461d44d8d4f5eecdc7a3b2b8cc6a48cfbe0c4a73d6d130be09381aba6618e877)(@react-native-community/cli@15.1.0(typescript@5.4.3))(react@18.3.1))(react@18.3.1))(react-native@0.79.7(patch_hash=461d44d8d4f5eecdc7a3b2b8cc6a48cfbe0c4a73d6d130be09381aba6618e877)(@react-native-community/cli@15.1.0(typescript@5.4.3))(react@18.3.1))(rxjs@7.8.2)':
+  '@ledgerhq/device-transport-kit-react-native-ble@0.0.0-refresher-intent-queue-1-20260120092737(@ledgerhq/device-management-kit@0.0.0-refresher-intent-queue-1-20260120092737(rxjs@7.8.2))(react-native-ble-plx@3.4.0(react-native@0.79.7(patch_hash=461d44d8d4f5eecdc7a3b2b8cc6a48cfbe0c4a73d6d130be09381aba6618e877)(@react-native-community/cli@15.1.0(typescript@5.4.3))(react@18.3.1))(react@18.3.1))(react-native@0.79.7(patch_hash=461d44d8d4f5eecdc7a3b2b8cc6a48cfbe0c4a73d6d130be09381aba6618e877)(@react-native-community/cli@15.1.0(typescript@5.4.3))(react@18.3.1))(rxjs@7.8.2)':
     dependencies:
-      '@ledgerhq/device-management-kit': 0.13.0(rxjs@7.8.2)
+      '@ledgerhq/device-management-kit': 0.0.0-refresher-intent-queue-1-20260120092737(rxjs@7.8.2)
       '@sentry/minimal': 6.19.7
       js-base64: 3.7.8
       purify-ts: 2.1.0
@@ -44788,35 +44786,35 @@ snapshots:
       rxjs: 7.8.2
       uuid: 11.0.3
 
-  '@ledgerhq/device-transport-kit-react-native-hid@1.0.2(@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2))(react-native@0.79.7(patch_hash=461d44d8d4f5eecdc7a3b2b8cc6a48cfbe0c4a73d6d130be09381aba6618e877)(@babel/core@7.28.5)(@react-native-community/cli@18.0.1(typescript@5.4.3))(@types/react@19.0.14)(react@19.0.0))(rxjs@7.8.2)':
+  '@ledgerhq/device-transport-kit-react-native-hid@0.0.0-refresher-intent-queue-1-20260120092737(@ledgerhq/device-management-kit@0.0.0-refresher-intent-queue-1-20260120092737(rxjs@7.8.2))(react-native@0.79.7(patch_hash=461d44d8d4f5eecdc7a3b2b8cc6a48cfbe0c4a73d6d130be09381aba6618e877)(@babel/core@7.28.5)(@react-native-community/cli@18.0.1(typescript@5.4.3))(@types/react@19.0.14)(react@19.0.0))(rxjs@7.8.2)':
     dependencies:
-      '@ledgerhq/device-management-kit': 0.13.0(rxjs@7.8.2)
+      '@ledgerhq/device-management-kit': 0.0.0-refresher-intent-queue-1-20260120092737(rxjs@7.8.2)
       '@sentry/minimal': 6.19.7
       purify-ts: 2.1.0
       react-native: 0.79.7(patch_hash=461d44d8d4f5eecdc7a3b2b8cc6a48cfbe0c4a73d6d130be09381aba6618e877)(@babel/core@7.28.5)(@react-native-community/cli@18.0.1(typescript@5.4.3))(@types/react@19.0.14)(react@19.0.0)
       rxjs: 7.8.2
       uuid: 11.0.3
 
-  '@ledgerhq/device-transport-kit-react-native-hid@1.0.2(@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2))(react-native@0.79.7(patch_hash=461d44d8d4f5eecdc7a3b2b8cc6a48cfbe0c4a73d6d130be09381aba6618e877)(@react-native-community/cli@15.1.0(typescript@5.4.3))(react@18.3.1))(rxjs@7.8.2)':
+  '@ledgerhq/device-transport-kit-react-native-hid@0.0.0-refresher-intent-queue-1-20260120092737(@ledgerhq/device-management-kit@0.0.0-refresher-intent-queue-1-20260120092737(rxjs@7.8.2))(react-native@0.79.7(patch_hash=461d44d8d4f5eecdc7a3b2b8cc6a48cfbe0c4a73d6d130be09381aba6618e877)(@react-native-community/cli@15.1.0(typescript@5.4.3))(react@18.3.1))(rxjs@7.8.2)':
     dependencies:
-      '@ledgerhq/device-management-kit': 0.13.0(rxjs@7.8.2)
+      '@ledgerhq/device-management-kit': 0.0.0-refresher-intent-queue-1-20260120092737(rxjs@7.8.2)
       '@sentry/minimal': 6.19.7
       purify-ts: 2.1.0
       react-native: 0.79.7(patch_hash=461d44d8d4f5eecdc7a3b2b8cc6a48cfbe0c4a73d6d130be09381aba6618e877)(@react-native-community/cli@15.1.0(typescript@5.4.3))(react@18.3.1)
       rxjs: 7.8.2
       uuid: 11.0.3
 
-  '@ledgerhq/device-transport-kit-speculos@1.1.2(@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2))(rxjs@7.8.2)':
+  '@ledgerhq/device-transport-kit-speculos@0.0.0-refresher-intent-queue-1-20260120092737(@ledgerhq/device-management-kit@0.0.0-refresher-intent-queue-1-20260120092737(rxjs@7.8.2))(rxjs@7.8.2)':
     dependencies:
-      '@ledgerhq/device-management-kit': 0.13.0(rxjs@7.8.2)
+      '@ledgerhq/device-management-kit': 0.0.0-refresher-intent-queue-1-20260120092737(rxjs@7.8.2)
       '@sentry/minimal': 6.19.7
       axios: 1.13.2
       purify-ts: 2.1.0
       rxjs: 7.8.2
 
-  '@ledgerhq/device-transport-kit-web-hid@1.2.2(@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2))(rxjs@7.8.2)':
+  '@ledgerhq/device-transport-kit-web-hid@0.0.0-refresher-intent-queue-1-20260120092737(@ledgerhq/device-management-kit@0.0.0-refresher-intent-queue-1-20260120092737(rxjs@7.8.2))(rxjs@7.8.2)':
     dependencies:
-      '@ledgerhq/device-management-kit': 0.13.0(rxjs@7.8.2)
+      '@ledgerhq/device-management-kit': 0.0.0-refresher-intent-queue-1-20260120092737(rxjs@7.8.2)
       '@sentry/minimal': 6.19.7
       purify-ts: 2.1.0
       rxjs: 7.8.2
@@ -44934,20 +44932,19 @@ snapshots:
       react: 19.0.0
       tailwind-merge: 2.6.0
 
-  '@ledgerhq/signer-utils@1.1.1(@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2))':
+  '@ledgerhq/signer-utils@0.0.0-refresher-intent-queue-1-20260120092737(@ledgerhq/device-management-kit@0.0.0-refresher-intent-queue-1-20260120092737(rxjs@7.8.2))':
     dependencies:
-      '@ledgerhq/device-management-kit': 0.13.0(rxjs@7.8.2)
+      '@ledgerhq/device-management-kit': 0.0.0-refresher-intent-queue-1-20260120092737(rxjs@7.8.2)
 
-  '@ledgerhq/speculos-device-controller@0.2.1':
+  '@ledgerhq/speculos-device-controller@0.0.0-refresher-intent-queue-1-20260120092737(rxjs@7.8.2)':
     dependencies:
+      '@ledgerhq/device-management-kit': 0.0.0-refresher-intent-queue-1-20260120092737(rxjs@7.8.2)
       '@sentry/minimal': 6.19.7
       axios: 1.13.2
-
-  '@ledgerhq/speculos-device-controller@0.2.1(@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2))':
-    dependencies:
-      '@ledgerhq/device-management-kit': 0.13.0(rxjs@7.8.2)
-      '@sentry/minimal': 6.19.7
-      axios: 1.13.2
+    transitivePeerDependencies:
+      - bufferutil
+      - rxjs
+      - utf-8-validate
 
   '@ledgerhq/types-live@6.53.1':
     dependencies:
