@@ -16,14 +16,14 @@ catalogs:
       specifier: 1.4.0
       version: 1.4.0
     '@ledgerhq/device-management-kit':
-      specifier: 0.13.0
-      version: 0.13.0
+      specifier: 0.0.0-dmk-lifi-20260106144650
+      version: 0.0.0-dmk-lifi-20260106144650
     '@ledgerhq/device-signer-kit-ethereum':
       specifier: 1.9.4
       version: 1.9.4
     '@ledgerhq/device-signer-kit-solana':
-      specifier: 1.5.1
-      version: 1.5.1
+      specifier: 0.0.0-dmk-lifi-20260106144650
+      version: 0.0.0-dmk-lifi-20260106144650
     '@ledgerhq/device-transport-kit-react-native-ble':
       specifier: 1.3.1
       version: 1.3.1
@@ -212,7 +212,7 @@ overrides:
   remove-flow-types-loader>loader-utils: '*'
   '@ledgerhq/devices': workspace:*
   '@ledgerhq/hw-transport': workspace:*
-  '@ledgerhq/context-module': 1.11.1
+  '@ledgerhq/context-module': 0.0.0-dmk-lifi-20260106144650
   '@hashgraph/sdk>bignumber.js': 9.1.2
   tslib: 2.6.2
   '@ethersproject/providers>ws': 7.5.10
@@ -1194,10 +1194,10 @@ importers:
         version: link:../../libs/ledgerjs/packages/cryptoassets
       '@ledgerhq/device-management-kit':
         specifier: 'catalog:'
-        version: 0.13.0(rxjs@7.8.2)
+        version: 0.0.0-dmk-lifi-20260106144650(rxjs@7.8.2)
       '@ledgerhq/device-transport-kit-react-native-hid':
         specifier: 'catalog:'
-        version: 1.0.2(@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2))(react-native@0.77.3(patch_hash=2b53c1e5f1809d0b579eb158f0090709b837442527d3897d1f563069259d3db2)(@babel/core@7.28.5)(@babel/preset-env@7.28.5(@babel/core@7.28.5))(@react-native-community/cli@15.1.0(typescript@5.4.3))(@types/react@18.2.73)(react@18.3.1))(rxjs@7.8.2)
+        version: 1.0.2(@ledgerhq/device-management-kit@0.0.0-dmk-lifi-20260106144650(rxjs@7.8.2))(react-native@0.77.3(patch_hash=2b53c1e5f1809d0b579eb158f0090709b837442527d3897d1f563069259d3db2)(@babel/core@7.28.5)(@babel/preset-env@7.28.5(@babel/core@7.28.5))(@react-native-community/cli@15.1.0(typescript@5.4.3))(@types/react@18.2.73)(react@18.3.1))(rxjs@7.8.2)
       '@ledgerhq/devices':
         specifier: workspace:*
         version: link:../../libs/ledgerjs/packages/devices
@@ -5790,7 +5790,7 @@ importers:
         version: link:../device-core
       '@ledgerhq/device-management-kit':
         specifier: 'catalog:'
-        version: 0.13.0(rxjs@7.8.2)
+        version: 0.0.0-dmk-lifi-20260106144650(rxjs@7.8.2)
       '@ledgerhq/devices':
         specifier: workspace:*
         version: link:../ledgerjs/packages/devices
@@ -6904,7 +6904,7 @@ importers:
     dependencies:
       '@ledgerhq/device-management-kit':
         specifier: 'catalog:'
-        version: 0.13.0
+        version: 0.0.0-dmk-lifi-20260106144650
       '@ledgerhq/errors':
         specifier: workspace:^
         version: link:../errors
@@ -8654,10 +8654,10 @@ importers:
     dependencies:
       '@ledgerhq/device-management-kit':
         specifier: 'catalog:'
-        version: 0.13.0(rxjs@7.8.2)
+        version: 0.0.0-dmk-lifi-20260106144650(rxjs@7.8.2)
       '@ledgerhq/device-transport-kit-web-hid':
         specifier: 'catalog:'
-        version: 1.2.2(@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2))(rxjs@7.8.2)
+        version: 1.2.2(@ledgerhq/device-management-kit@0.0.0-dmk-lifi-20260106144650(rxjs@7.8.2))(rxjs@7.8.2)
       '@ledgerhq/hw-transport':
         specifier: workspace:*
         version: link:../ledgerjs/packages/hw-transport
@@ -8721,10 +8721,10 @@ importers:
     dependencies:
       '@ledgerhq/device-management-kit':
         specifier: 'catalog:'
-        version: 0.13.0(rxjs@7.8.2)
+        version: 0.0.0-dmk-lifi-20260106144650(rxjs@7.8.2)
       '@ledgerhq/device-transport-kit-react-native-ble':
         specifier: 'catalog:'
-        version: 1.3.1(@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2))(react-native-ble-plx@3.4.0(react-native@0.77.3(patch_hash=2b53c1e5f1809d0b579eb158f0090709b837442527d3897d1f563069259d3db2)(@react-native-community/cli@15.1.0(typescript@5.4.3))(react@18.3.1))(react@18.3.1))(react-native@0.77.3(patch_hash=2b53c1e5f1809d0b579eb158f0090709b837442527d3897d1f563069259d3db2)(@react-native-community/cli@15.1.0(typescript@5.4.3))(react@18.3.1))(rxjs@7.8.2)
+        version: 1.3.1(@ledgerhq/device-management-kit@0.0.0-dmk-lifi-20260106144650(rxjs@7.8.2))(react-native-ble-plx@3.4.0(react-native@0.77.3(patch_hash=2b53c1e5f1809d0b579eb158f0090709b837442527d3897d1f563069259d3db2)(@react-native-community/cli@15.1.0(typescript@5.4.3))(react@18.3.1))(react@18.3.1))(react-native@0.77.3(patch_hash=2b53c1e5f1809d0b579eb158f0090709b837442527d3897d1f563069259d3db2)(@react-native-community/cli@15.1.0(typescript@5.4.3))(react@18.3.1))(rxjs@7.8.2)
       '@ledgerhq/devices':
         specifier: workspace:*
         version: link:../ledgerjs/packages/devices
@@ -8749,7 +8749,7 @@ importers:
     devDependencies:
       '@ledgerhq/device-transport-kit-react-native-hid':
         specifier: 'catalog:'
-        version: 1.0.2(@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2))(react-native@0.77.3(patch_hash=2b53c1e5f1809d0b579eb158f0090709b837442527d3897d1f563069259d3db2)(@react-native-community/cli@15.1.0(typescript@5.4.3))(react@18.3.1))(rxjs@7.8.2)
+        version: 1.0.2(@ledgerhq/device-management-kit@0.0.0-dmk-lifi-20260106144650(rxjs@7.8.2))(react-native@0.77.3(patch_hash=2b53c1e5f1809d0b579eb158f0090709b837442527d3897d1f563069259d3db2)(@react-native-community/cli@15.1.0(typescript@5.4.3))(react@18.3.1))(rxjs@7.8.2)
       '@testing-library/dom':
         specifier: 'catalog:'
         version: 10.4.1
@@ -8825,7 +8825,7 @@ importers:
     devDependencies:
       '@ledgerhq/device-management-kit':
         specifier: 'catalog:'
-        version: 0.13.0(rxjs@7.8.2)
+        version: 0.0.0-dmk-lifi-20260106144650(rxjs@7.8.2)
       '@testing-library/dom':
         specifier: 'catalog:'
         version: 10.4.1
@@ -8870,10 +8870,10 @@ importers:
     dependencies:
       '@ledgerhq/device-management-kit':
         specifier: 'catalog:'
-        version: 0.13.0(rxjs@7.8.2)
+        version: 0.0.0-dmk-lifi-20260106144650(rxjs@7.8.2)
       '@ledgerhq/device-transport-kit-speculos':
         specifier: 'catalog:'
-        version: 1.1.2(@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2))(rxjs@7.8.2)
+        version: 1.1.2(@ledgerhq/device-management-kit@0.0.0-dmk-lifi-20260106144650(rxjs@7.8.2))(rxjs@7.8.2)
       '@ledgerhq/hw-transport':
         specifier: workspace:*
         version: link:../ledgerjs/packages/hw-transport
@@ -9055,14 +9055,14 @@ importers:
         specifier: workspace:^
         version: link:../coin-modules/coin-evm
       '@ledgerhq/context-module':
-        specifier: 1.11.1
-        version: 1.11.1(@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2))
+        specifier: 0.0.0-dmk-lifi-20260106144650
+        version: 0.0.0-dmk-lifi-20260106144650(@ledgerhq/device-management-kit@0.0.0-dmk-lifi-20260106144650(rxjs@7.8.2))
       '@ledgerhq/device-management-kit':
         specifier: 'catalog:'
-        version: 0.13.0(rxjs@7.8.2)
+        version: 0.0.0-dmk-lifi-20260106144650(rxjs@7.8.2)
       '@ledgerhq/device-signer-kit-ethereum':
         specifier: 'catalog:'
-        version: 1.9.4(@ledgerhq/context-module@1.11.1(@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2)))(@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2))
+        version: 1.9.4(@ledgerhq/context-module@0.0.0-dmk-lifi-20260106144650(@ledgerhq/device-management-kit@0.0.0-dmk-lifi-20260106144650(rxjs@7.8.2)))(@ledgerhq/device-management-kit@0.0.0-dmk-lifi-20260106144650(rxjs@7.8.2))
       '@ledgerhq/errors':
         specifier: workspace:^
         version: link:../ledgerjs/packages/errors
@@ -9108,10 +9108,10 @@ importers:
         version: link:../coin-modules/coin-solana
       '@ledgerhq/device-management-kit':
         specifier: 'catalog:'
-        version: 0.13.0(rxjs@7.8.2)
+        version: 0.0.0-dmk-lifi-20260106144650(rxjs@7.8.2)
       '@ledgerhq/device-signer-kit-solana':
         specifier: 'catalog:'
-        version: 1.5.1(@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2))(typescript@5.4.3)
+        version: 0.0.0-dmk-lifi-20260106144650(@ledgerhq/device-management-kit@0.0.0-dmk-lifi-20260106144650(rxjs@7.8.2))(typescript@5.4.3)
       '@ledgerhq/devices':
         specifier: workspace:*
         version: link:../ledgerjs/packages/devices
@@ -15234,10 +15234,10 @@ packages:
   '@kwsites/promise-deferred@1.1.1':
     resolution: {integrity: sha512-GaHYm+c0O9MjZRu0ongGBRbinu8gVAMd2UZjji6jVmqKtZluZnptXGWhz1E8j8D2HJ3f/yMxKAUC0b+57wncIw==}
 
-  '@ledgerhq/context-module@1.11.1':
-    resolution: {integrity: sha512-qaWVLOlI7FMJ9e1QWmzT+CydcIFnW3fqXIuchVYYKMuf8nsCB1x21NTp4jWmK1Fu8IphYgCYDPU/O7sqdTf+JA==}
+  '@ledgerhq/context-module@0.0.0-dmk-lifi-20260106144650':
+    resolution: {integrity: sha512-FydephLijum+nobTq006FVlWwX6lBBnhQSpRXe6bX6EJTU4uUZmR0joOJCkG++3LHNnybvCtjK3Ot4RiHBGYgQ==}
     peerDependencies:
-      '@ledgerhq/device-management-kit': ^0.13.0
+      '@ledgerhq/device-management-kit': 0.0.0-dmk-lifi-20260106144650
 
   '@ledgerhq/crypto-icons@1.4.0':
     resolution: {integrity: sha512-ol1WC43B0bOt6bF2pw/JB2c4EYju3aDmju9ErehpnYOY6qtGXlo4gHL6DSsyMn4N8KrvUcJbbBZ4kbq76yUHEg==}
@@ -15257,6 +15257,11 @@ packages:
   '@ledgerhq/cryptoassets-evm-signatures@13.5.2':
     resolution: {integrity: sha512-OjjzuiMMEIYEbXeueJB6mXwlvYhru28b43buAVOeggZ2XmdlT0kBvt7Cjn4bDPqff/glWR7vQdytIr7b77m2EQ==}
 
+  '@ledgerhq/device-management-kit@0.0.0-dmk-lifi-20260106144650':
+    resolution: {integrity: sha512-luwtTakvrcYkwXrEGm1DHenEQ9anMB/LkPtpphr74DJlTd5/Uugn3cXphKruZ1XvMsFuZl3o48scygj2V8GAkQ==}
+    peerDependencies:
+      rxjs: 7.8.2
+
   '@ledgerhq/device-management-kit@0.13.0':
     resolution: {integrity: sha512-pNnbjII88Kmk6RtDzzwoCmUDuHYtw+EyWti9Al5VcPnBRximC34+UnzANHPBA0uegQmRigZJKdLVmH4lwSTxEQ==}
     peerDependencies:
@@ -15265,13 +15270,13 @@ packages:
   '@ledgerhq/device-signer-kit-ethereum@1.9.4':
     resolution: {integrity: sha512-pKQyg7SDYfP07530PYTQCMyM3bVMLU6f15A/Zp7CgKS+tW1tSXmIZw02//iPbbTZv+giczLJaSyijx8mqC+iuQ==}
     peerDependencies:
-      '@ledgerhq/context-module': 1.11.1
+      '@ledgerhq/context-module': 0.0.0-dmk-lifi-20260106144650
       '@ledgerhq/device-management-kit': ^0.13.0
 
-  '@ledgerhq/device-signer-kit-solana@1.5.1':
-    resolution: {integrity: sha512-pKn0zMS07yQa6LyxR8Jp+RYDO5uSXdUno4GLrPHMBbJQiQuWYoCISmnql7vGI+s6N7S5xmDqgPXigy6BuCqwBA==}
+  '@ledgerhq/device-signer-kit-solana@0.0.0-dmk-lifi-20260106144650':
+    resolution: {integrity: sha512-veBtLGS0TMscznCIexOPlur+acMWwEBpmRBw9dV8TyLk2iOWKLMmuxzf8sOciE36N5w6jmTEYzwrZDsIT52keg==}
     peerDependencies:
-      '@ledgerhq/device-management-kit': ^0.13.0
+      '@ledgerhq/device-management-kit': 0.0.0-dmk-lifi-20260106144650
 
   '@ledgerhq/device-transport-kit-react-native-ble@1.3.1':
     resolution: {integrity: sha512-Cy0GYQIAMGq4bu2s4IQgb2QL0KwwATbvYe0qHyLWl+H7fRrD9/l2Lc0kSvDAMNO9Pobj0QpvdG1ELnShB9r7wg==}
@@ -15369,6 +15374,11 @@ packages:
     resolution: {integrity: sha512-JSnmgBXSrUfzBYtazF/AZ5Mb36CNB9k2ld+45JQPBzgLLr4BA9YQkIFktRcy95AZ8J972E0Gt9/ijhi5QJGRwQ==}
     peerDependencies:
       react: ^18.0.0 || ^19.0.0
+
+  '@ledgerhq/signer-utils@0.0.0-dmk-lifi-20260106144650':
+    resolution: {integrity: sha512-/zZb3tOscqfUKF1P4jv1RlW+FBjcNgnUeWBUFaH0Y420Fq7/huNO+EVTepEqMV2GphLXDviKgTIAb30iPqZq7Q==}
+    peerDependencies:
+      '@ledgerhq/device-management-kit': 0.0.0-dmk-lifi-20260106144650
 
   '@ledgerhq/signer-utils@1.1.1':
     resolution: {integrity: sha512-ztzNipkDv5y2/VRT3O76/k8ZWNK7DH9Qu1tCnX2BmIMBFbRj1/yN3hNsMDAXI2UlsPTkYI4ANDY8dx3tfsuvYg==}
@@ -45664,9 +45674,9 @@ snapshots:
 
   '@kwsites/promise-deferred@1.1.1': {}
 
-  '@ledgerhq/context-module@1.11.1(@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2))':
+  '@ledgerhq/context-module@0.0.0-dmk-lifi-20260106144650(@ledgerhq/device-management-kit@0.0.0-dmk-lifi-20260106144650(rxjs@7.8.2))':
     dependencies:
-      '@ledgerhq/device-management-kit': 0.13.0(rxjs@7.8.2)
+      '@ledgerhq/device-management-kit': 0.0.0-dmk-lifi-20260106144650(rxjs@7.8.2)
       axios: 1.13.2
       crypto-js: 4.2.0
       ethers: 6.15.0
@@ -45715,7 +45725,7 @@ snapshots:
       '@ledgerhq/live-env': 2.4.1
       axios: 1.7.7
 
-  '@ledgerhq/device-management-kit@0.13.0':
+  '@ledgerhq/device-management-kit@0.0.0-dmk-lifi-20260106144650':
     dependencies:
       '@noble/hashes': 1.8.0
       '@sentry/minimal': 6.19.7
@@ -45724,6 +45734,25 @@ snapshots:
       isomorphic-ws: 5.0.0(ws@8.18.3)
       purify-ts: 2.1.0
       reflect-metadata: 0.2.2
+      semver: 7.7.2
+      url: 0.11.4
+      uuid: 11.0.3
+      ws: 8.18.3
+      xstate: 5.19.2
+    transitivePeerDependencies:
+      - bufferutil
+      - utf-8-validate
+
+  '@ledgerhq/device-management-kit@0.0.0-dmk-lifi-20260106144650(rxjs@7.8.2)':
+    dependencies:
+      '@noble/hashes': 1.8.0
+      '@sentry/minimal': 6.19.7
+      axios: 1.13.2
+      inversify: 7.5.1(reflect-metadata@0.2.2)
+      isomorphic-ws: 5.0.0(ws@8.18.3)
+      purify-ts: 2.1.0
+      reflect-metadata: 0.2.2
+      rxjs: 7.8.2
       semver: 7.7.2
       url: 0.11.4
       uuid: 11.0.3
@@ -45752,11 +45781,11 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@ledgerhq/device-signer-kit-ethereum@1.9.4(@ledgerhq/context-module@1.11.1(@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2)))(@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2))':
+  '@ledgerhq/device-signer-kit-ethereum@1.9.4(@ledgerhq/context-module@0.0.0-dmk-lifi-20260106144650(@ledgerhq/device-management-kit@0.0.0-dmk-lifi-20260106144650(rxjs@7.8.2)))(@ledgerhq/device-management-kit@0.0.0-dmk-lifi-20260106144650(rxjs@7.8.2))':
     dependencies:
-      '@ledgerhq/context-module': 1.11.1(@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2))
-      '@ledgerhq/device-management-kit': 0.13.0(rxjs@7.8.2)
-      '@ledgerhq/signer-utils': 1.1.1(@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2))
+      '@ledgerhq/context-module': 0.0.0-dmk-lifi-20260106144650(@ledgerhq/device-management-kit@0.0.0-dmk-lifi-20260106144650(rxjs@7.8.2))
+      '@ledgerhq/device-management-kit': 0.0.0-dmk-lifi-20260106144650(rxjs@7.8.2)
+      '@ledgerhq/signer-utils': 1.1.1(@ledgerhq/device-management-kit@0.0.0-dmk-lifi-20260106144650(rxjs@7.8.2))
       ethers: 6.15.0
       inversify: 7.5.1(reflect-metadata@0.2.2)
       purify-ts: 2.1.0
@@ -45767,11 +45796,11 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@ledgerhq/device-signer-kit-solana@1.5.1(@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2))(typescript@5.4.3)':
+  '@ledgerhq/device-signer-kit-solana@0.0.0-dmk-lifi-20260106144650(@ledgerhq/device-management-kit@0.0.0-dmk-lifi-20260106144650(rxjs@7.8.2))(typescript@5.4.3)':
     dependencies:
-      '@ledgerhq/context-module': 1.11.1(@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2))
-      '@ledgerhq/device-management-kit': 0.13.0(rxjs@7.8.2)
-      '@ledgerhq/signer-utils': 1.1.1(@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2))
+      '@ledgerhq/context-module': 0.0.0-dmk-lifi-20260106144650(@ledgerhq/device-management-kit@0.0.0-dmk-lifi-20260106144650(rxjs@7.8.2))
+      '@ledgerhq/device-management-kit': 0.0.0-dmk-lifi-20260106144650(rxjs@7.8.2)
+      '@ledgerhq/signer-utils': 0.0.0-dmk-lifi-20260106144650(@ledgerhq/device-management-kit@0.0.0-dmk-lifi-20260106144650(rxjs@7.8.2))
       '@solana/spl-token': 0.4.14(@solana/web3.js@1.98.4(typescript@5.4.3))(typescript@5.4.3)
       '@solana/web3.js': 1.98.4(typescript@5.4.3)
       bs58: 6.0.0
@@ -45788,9 +45817,9 @@ snapshots:
       - typescript
       - utf-8-validate
 
-  '@ledgerhq/device-transport-kit-react-native-ble@1.3.1(@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2))(react-native-ble-plx@3.4.0(react-native@0.77.3(patch_hash=2b53c1e5f1809d0b579eb158f0090709b837442527d3897d1f563069259d3db2)(@react-native-community/cli@15.1.0(typescript@5.4.3))(react@18.3.1))(react@18.3.1))(react-native@0.77.3(patch_hash=2b53c1e5f1809d0b579eb158f0090709b837442527d3897d1f563069259d3db2)(@react-native-community/cli@15.1.0(typescript@5.4.3))(react@18.3.1))(rxjs@7.8.2)':
+  '@ledgerhq/device-transport-kit-react-native-ble@1.3.1(@ledgerhq/device-management-kit@0.0.0-dmk-lifi-20260106144650(rxjs@7.8.2))(react-native-ble-plx@3.4.0(react-native@0.77.3(patch_hash=2b53c1e5f1809d0b579eb158f0090709b837442527d3897d1f563069259d3db2)(@react-native-community/cli@15.1.0(typescript@5.4.3))(react@18.3.1))(react@18.3.1))(react-native@0.77.3(patch_hash=2b53c1e5f1809d0b579eb158f0090709b837442527d3897d1f563069259d3db2)(@react-native-community/cli@15.1.0(typescript@5.4.3))(react@18.3.1))(rxjs@7.8.2)':
     dependencies:
-      '@ledgerhq/device-management-kit': 0.13.0(rxjs@7.8.2)
+      '@ledgerhq/device-management-kit': 0.0.0-dmk-lifi-20260106144650(rxjs@7.8.2)
       '@sentry/minimal': 6.19.7
       js-base64: 3.7.8
       purify-ts: 2.1.0
@@ -45799,35 +45828,35 @@ snapshots:
       rxjs: 7.8.2
       uuid: 11.0.3
 
-  '@ledgerhq/device-transport-kit-react-native-hid@1.0.2(@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2))(react-native@0.77.3(patch_hash=2b53c1e5f1809d0b579eb158f0090709b837442527d3897d1f563069259d3db2)(@babel/core@7.28.5)(@babel/preset-env@7.28.5(@babel/core@7.28.5))(@react-native-community/cli@15.1.0(typescript@5.4.3))(@types/react@18.2.73)(react@18.3.1))(rxjs@7.8.2)':
+  '@ledgerhq/device-transport-kit-react-native-hid@1.0.2(@ledgerhq/device-management-kit@0.0.0-dmk-lifi-20260106144650(rxjs@7.8.2))(react-native@0.77.3(patch_hash=2b53c1e5f1809d0b579eb158f0090709b837442527d3897d1f563069259d3db2)(@babel/core@7.28.5)(@babel/preset-env@7.28.5(@babel/core@7.28.5))(@react-native-community/cli@15.1.0(typescript@5.4.3))(@types/react@18.2.73)(react@18.3.1))(rxjs@7.8.2)':
     dependencies:
-      '@ledgerhq/device-management-kit': 0.13.0(rxjs@7.8.2)
+      '@ledgerhq/device-management-kit': 0.0.0-dmk-lifi-20260106144650(rxjs@7.8.2)
       '@sentry/minimal': 6.19.7
       purify-ts: 2.1.0
       react-native: 0.77.3(patch_hash=2b53c1e5f1809d0b579eb158f0090709b837442527d3897d1f563069259d3db2)(@babel/core@7.28.5)(@babel/preset-env@7.28.5(@babel/core@7.28.5))(@react-native-community/cli@15.1.0(typescript@5.4.3))(@types/react@18.2.73)(react@18.3.1)
       rxjs: 7.8.2
       uuid: 11.0.3
 
-  '@ledgerhq/device-transport-kit-react-native-hid@1.0.2(@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2))(react-native@0.77.3(patch_hash=2b53c1e5f1809d0b579eb158f0090709b837442527d3897d1f563069259d3db2)(@react-native-community/cli@15.1.0(typescript@5.4.3))(react@18.3.1))(rxjs@7.8.2)':
+  '@ledgerhq/device-transport-kit-react-native-hid@1.0.2(@ledgerhq/device-management-kit@0.0.0-dmk-lifi-20260106144650(rxjs@7.8.2))(react-native@0.77.3(patch_hash=2b53c1e5f1809d0b579eb158f0090709b837442527d3897d1f563069259d3db2)(@react-native-community/cli@15.1.0(typescript@5.4.3))(react@18.3.1))(rxjs@7.8.2)':
     dependencies:
-      '@ledgerhq/device-management-kit': 0.13.0(rxjs@7.8.2)
+      '@ledgerhq/device-management-kit': 0.0.0-dmk-lifi-20260106144650(rxjs@7.8.2)
       '@sentry/minimal': 6.19.7
       purify-ts: 2.1.0
       react-native: 0.77.3(patch_hash=2b53c1e5f1809d0b579eb158f0090709b837442527d3897d1f563069259d3db2)(@react-native-community/cli@15.1.0(typescript@5.4.3))(react@18.3.1)
       rxjs: 7.8.2
       uuid: 11.0.3
 
-  '@ledgerhq/device-transport-kit-speculos@1.1.2(@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2))(rxjs@7.8.2)':
+  '@ledgerhq/device-transport-kit-speculos@1.1.2(@ledgerhq/device-management-kit@0.0.0-dmk-lifi-20260106144650(rxjs@7.8.2))(rxjs@7.8.2)':
     dependencies:
-      '@ledgerhq/device-management-kit': 0.13.0(rxjs@7.8.2)
+      '@ledgerhq/device-management-kit': 0.0.0-dmk-lifi-20260106144650(rxjs@7.8.2)
       '@sentry/minimal': 6.19.7
       axios: 1.13.2
       purify-ts: 2.1.0
       rxjs: 7.8.2
 
-  '@ledgerhq/device-transport-kit-web-hid@1.2.2(@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2))(rxjs@7.8.2)':
+  '@ledgerhq/device-transport-kit-web-hid@1.2.2(@ledgerhq/device-management-kit@0.0.0-dmk-lifi-20260106144650(rxjs@7.8.2))(rxjs@7.8.2)':
     dependencies:
-      '@ledgerhq/device-management-kit': 0.13.0(rxjs@7.8.2)
+      '@ledgerhq/device-management-kit': 0.0.0-dmk-lifi-20260106144650(rxjs@7.8.2)
       '@sentry/minimal': 6.19.7
       purify-ts: 2.1.0
       rxjs: 7.8.2
@@ -45926,9 +45955,13 @@ snapshots:
       react: 18.3.1
       tailwind-merge: 2.6.0
 
-  '@ledgerhq/signer-utils@1.1.1(@ledgerhq/device-management-kit@0.13.0(rxjs@7.8.2))':
+  '@ledgerhq/signer-utils@0.0.0-dmk-lifi-20260106144650(@ledgerhq/device-management-kit@0.0.0-dmk-lifi-20260106144650(rxjs@7.8.2))':
     dependencies:
-      '@ledgerhq/device-management-kit': 0.13.0(rxjs@7.8.2)
+      '@ledgerhq/device-management-kit': 0.0.0-dmk-lifi-20260106144650(rxjs@7.8.2)
+
+  '@ledgerhq/signer-utils@1.1.1(@ledgerhq/device-management-kit@0.0.0-dmk-lifi-20260106144650(rxjs@7.8.2))':
+    dependencies:
+      '@ledgerhq/device-management-kit': 0.0.0-dmk-lifi-20260106144650(rxjs@7.8.2)
 
   '@ledgerhq/speculos-device-controller@0.2.1(rxjs@7.8.2)':
     dependencies:
@@ -74413,7 +74446,7 @@ snapshots:
       internal-slot: 1.0.7
       regexp.prototype.flags: 1.5.2
       set-function-name: 2.0.2
-      side-channel: 1.0.6
+      side-channel: 1.1.0
 
   string.prototype.matchall@4.0.12:
     dependencies:
