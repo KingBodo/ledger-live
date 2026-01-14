@@ -592,6 +592,11 @@ const envDefinitions = {
     parser: intParser,
     desc: "defines the time to wait before installing apps to prevent known glitch (<=1.5.5) when chaining installs",
   },
+  MIXPANEL_API_HOST: {
+    def: "https://api.mixpanel.com",
+    parser: stringParser,
+    desc: "Mixpanel API host URL",
+  },
   MAPPING_SERVICE: {
     def: "https://mapping-service.api.ledger.com",
     parser: stringParser,
@@ -902,6 +907,11 @@ const envDefinitions = {
     def: 1,
     parser: intParser,
     desc: "version used for the platform api",
+  },
+  WALLETCONNECT_PROJECT_ID: {
+    def: "",
+    parser: stringParser,
+    desc: "WalletConnect Project ID for concordium",
   },
   PLAYWRIGHT_RUN: {
     def: false,

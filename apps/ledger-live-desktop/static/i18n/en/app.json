@@ -267,6 +267,8 @@
     "minute": "Minute",
     "minute_other": "Minutes",
     "minute_short": "min",
+    "second": "Second",
+    "second_other": "Seconds",
     "second_short": "sec",
     "hour": "Hour",
     "hour_other": "Hours",
@@ -1161,8 +1163,8 @@
         "selectionNewLedgerTitle": "Set up as a new Ledger",
         "selectionNewLedgerDescription": "This generates a new Secret Recovery Phrase.",
         "selectionRestoreTitle": "Restore access to assets",
-        "selectionRestoreDescription": "This lets you restore using your backup — Secret Recovery Phrase or Ledger Recover.",
-        "selectionRestoreDescriptionWithCharon": "This lets you restore using your backup — Secret Recovery Phrase, Ledger Recover, or Ledger Recovery Key.",
+        "selectionRestoreDescription": "This lets you restore using your backup — Secret Recovery Phrase or Ledger Recover.",
+        "selectionRestoreDescriptionWithCharon": "This lets you restore using your backup — Secret Recovery Phrase, Ledger Recover, or Ledger Recovery Key.",
         "selectionContinueOnDevice": "Choose the relevant option on your {{productName}}",
         "selectionNewSeedTitle": "Secret Recovery Phrase",
         "selectionNewSeedSubtitle": "Keep it safe and private",
@@ -1178,7 +1180,7 @@
         "restoreChoiceRecoverDescription": "Use your subscription to restore access to your assets with your identity.",
         "followInstructions": "Follow instruction appearing on your {{productName}}.",
         "backupCharonTitle": "Ledger Recovery Key",
-        "backupCharonDescription": "Create a new backup on a PIN-protected card with a built-in Secure Element chip — so you can restore access to your assets in just a few taps.",
+        "backupCharonDescription": "Create a new backup on a PIN-protected card with a built-in Secure Element chip — so you can restore access to your assets in just a few taps.",
         "backupCharonCta": "Learn more or buy",
         "backupCharonContinueOnDevice": "Follow the instructions on your {{productName}}"
       },
@@ -1293,7 +1295,7 @@
       },
       "helpDrawer": {
         "title": "Need some help with your setup manual?",
-        "description": "Lorem Elsass ipsum aliquam bissame Oberschaeffolsheim geht's messti de Bischheim tellus blottkopf, dui sed libero. hopla libero, placerat leo eget Gal.",
+        "description": "Lorem Elsass ipsum aliquam bissame Oberschaeffolsheim geht's messti de Bischheim tellus blottkopf, dui sed libero. hopla libero, placerat leo eget Gal.",
         "docButton": "Go to FAQ",
         "supportButton": "Speak to a human"
       },
@@ -2258,7 +2260,7 @@
           "description": "You cannot verify the transaction details on your Ledger device. If you sign it, you could lose all your assets. Only sign if you trust this website."
         },
         "utxoLag": "This transaction may take long to verify and sign because the account has a significant number of coins.",
-        "subaccountsWarning": "You will need to refill this account with {{ currency }} in order to send the tokens of this account",
+        "subaccountsWarning": "You will need to refill this account with {{ currency }} in order to send the tokens of this account",
         "from": "From",
         "to": "To",
         "selectAccountDebit": "Account to debit",
@@ -5926,6 +5928,62 @@
         }
       }
     },
+    "concordium": {
+      "addAccount": {
+        "title": "Add Concordium Account",
+        "acknowledge": {
+          "title": "Acknowledgement",
+          "description": "Concordium requires identity verification (KYC) for all accounts. To create your account, you'll complete this process in the Concordium ID app.",
+          "list": {
+            "1": "<0>You'll be redirected outside Ledger Live</0> to complete identity verification",
+            "2": "<0>Identity verification is mandatory</0> – Required by Concordium's blockchain protocol",
+            "3": "<0>Your Ledger stays secure</0> – Only you can sign and create accounts with your device",
+            "4": "<0>Already verified with Concordium?</0> – Your existing identity can be reused"
+          },
+          "allow": "Allow"
+        },
+        "identity": {
+          "title": "Connect",
+          "account": "Account",
+          "newAccount": "New Account",
+          "init": "Pressing Allow means you’re ready to continue to the KYC identity check needed to verify your account.",
+          "scanQRCode": "Scan the QR code with your mobile device to connect your Concordium ID app.",
+          "connecting": "Connecting to Concordium ID app...",
+          "onboarded": "Onboarded accounts",
+          "success": "Successfully connected to Concordium ID app.",
+          "error": "Failed to onboard new account. Please try again.",
+          "errorTimeout": "Connection timed out. The mobile app may not have connected or the session proposal was rejected. Please try again.",
+          "status": {
+            "prepare": "Preparing account onboarding...",
+            "submit": "Onboarding account...",
+            "default": "Processing..."
+          }
+        },
+        "create": {
+          "title": "Create Account",
+          "init": {
+            "title": "Successfully connected to Concordium ID app"
+          },
+          "prepare": {
+            "title": "To create an account, match the code below in the Concordium ID app",
+            "resendButton": "Resend confirmation",
+            "resendDescription": "Confirmation can be resend in <0>{{count}}</0> {{unit}}"
+          },
+          "success": "Your Concordium account has been created successfully.",
+          "error": "Failed to create account. Please try again.",
+          "button": "Create",
+          "processing": "Processing...",
+          "status": {
+            "prepare": "Preparing account creation...",
+            "submit": "Creating account...",
+            "default": "Processing..."
+          }
+        },
+        "finish": {
+          "title": "Confirmation"
+        }
+      }
+    },
     "stellar": {
       "memo": "Memo",
       "memoType": {
@@ -6895,7 +6953,9 @@
     },
     "HederaMemoExceededSizeError": {
       "title": "Invalid memo size, maximum allowed is 100 characters",
-      "description": "Hedera memo have a maximum limited size. Please reduce the size of the memo"
+    },
+    "HederaMemoIsTooLong": {
+      "title": "Memo is too long. Max length is {{maxLength}} characters"
     },
     "ImageIncorrectFileTypeError": {
       "title": "Image loading from file failed.",

@@ -220,6 +220,9 @@ export const urls = {
   canton: {
     learnMore: "https://support.ledger.com/article/Canton-Network",
   },
+  concordium: {
+    learnMore: "https://support.ledger.com",
+  },
 };
 
 export const vaultSigner = {
