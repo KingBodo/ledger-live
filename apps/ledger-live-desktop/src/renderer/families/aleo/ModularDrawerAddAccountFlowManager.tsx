@@ -143,10 +143,17 @@ const ModularDrawerAddAccountFlowManager = ({
 
                 const accountsWithViewKeys = selectedAccounts
                   .filter(account => result[account.id]?.length > 0)
-                  .map(a => ({
-                    ...a,
-                    aleoResources: { viewKey: result[a.id] },
-                  }));
+                  .map(a => {
+                    const currentAleoResources = "aleoResources" in a ? a.aleoResources : {};
+
+                    return {
+                      ...a,
+                      aleoResources: {
+                        currentAleoResources,
+                        viewKey: result[a.id],
+                      },
+                    };
+                  });
 
                 setSelectedAccounts(accountsWithViewKeys);
 
