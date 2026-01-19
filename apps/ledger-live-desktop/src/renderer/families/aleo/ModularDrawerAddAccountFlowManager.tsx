@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "LLD/hooks/redux";
 import styled from "styled-components";
 import type { AppResult } from "@ledgerhq/live-common/hw/actions/app";
-import type { AleoAccount } from "@ledgerhq/live-common/families/aleo/types";
+import { patchAccountWithViewKey } from "@ledgerhq/live-common/families/aleo/utils";
 import { addAccountsAction } from "@ledgerhq/live-wallet/addAccounts";
 import { Flex } from "@ledgerhq/react-ui/index";
 import type { Account } from "@ledgerhq/types-live";
@@ -143,17 +143,11 @@ const ModularDrawerAddAccountFlowManager = ({
                 }
 
                 const accountsWithViewKeys = selectedAccounts
-                  .filter((account): account is AleoAccount => {
-                    return result[account.id]?.length > 0 && "aleoResources" in account;
-                  })
-                  .map(a => {
-                    return {
-                      ...a,
-                      aleoResources: {
-                        ...a.aleoResources,
-                        viewKey: result[a.id],
-                      },
-                    };
+                  .filter(account => result[account.id]?.length > 0)
+                  .map(account => {
+                    const viewKey = result[account.id];
+
+                    return patchAccountWithViewKey(account, viewKey);
                   });
 
                 setSelectedAccounts(accountsWithViewKeys);
