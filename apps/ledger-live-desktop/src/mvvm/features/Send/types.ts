@@ -17,6 +17,8 @@ export const SEND_FLOW_STEP = {
   CONFIRMATION: "CONFIRMATION",
 };
 
+export type Memo = { value: string; type?: string };
+
 export type SendFlowStep = (typeof SEND_FLOW_STEP)[keyof typeof SEND_FLOW_STEP];
 
 export type SendStepConfig = FlowStepConfig<SendFlowStep> &
@@ -43,9 +45,9 @@ export type SendFlowUiConfig = Readonly<{
 }>;
 
 export type RecipientData = Readonly<{
-  address: string;
+  address?: string;
   ensName?: string;
-  memo?: string;
+  memo?: Memo;
   destinationTag?: string;
 }>;
 
