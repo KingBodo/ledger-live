@@ -5,9 +5,9 @@ import Animated, {
   useAnimatedStyle,
   withTiming,
   useDerivedValue,
-  runOnJS,
   Easing,
 } from "react-native-reanimated";
+import { scheduleOnRN } from "react-native-worklets";
 import Svg, { Path, Defs, LinearGradient, Stop, Text as SvgText, Circle } from "react-native-svg";
 import { useTheme } from "@ledgerhq/lumen-ui-rnative/styles";
 
@@ -62,7 +62,7 @@ export default function FearAndGreedArc({ value }: FearAndGreedArcProps) {
   useDerivedValue(() => {
     "worklet";
     const rounded = Math.round(animatedValue.value);
-    runOnJS(setDisplayValue)(rounded);
+    scheduleOnRN(setDisplayValue, rounded);
   }, [animatedValue]);
 
   const cursorStyle = useAnimatedStyle(() => {

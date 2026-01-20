@@ -15,6 +15,6 @@ module.exports = {
         pure: true,
       },
     ],
-    "react-native-reanimated/plugin",
+    "react-native-worklets/plugin",
   ],
 };

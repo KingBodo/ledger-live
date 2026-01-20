@@ -1,6 +1,7 @@
 import { Dimensions } from "react-native";
 import { Gesture } from "react-native-gesture-handler";
-import { runOnJS, withSpring } from "react-native-reanimated";
+import { withSpring } from "react-native-reanimated";
+import { scheduleOnRN } from "react-native-worklets";
 import { GestureParams, SwipeValues } from "../types";
 import { SwipeDirection } from "../enums";
 
@@ -71,6 +72,11 @@ function isHorizontalAngle(angle: number): boolean {
 }
 
 function createGesture(swipeX: SwipeValues, swipeY: SwipeValues, handleSwipeComplete: () => void) {
+  // Wrapper that delays the completion callback to let the swipe animation finish
+  const delayedComplete = () => {
+    setTimeout(handleSwipeComplete, SWIPE_CONFIG.TIMEOUT);
+  };
+
   return Gesture.Pan()
     .withTestId("pan")
     .onUpdate(event => {
@@ -95,7 +101,7 @@ function createGesture(swipeX: SwipeValues, swipeY: SwipeValues, handleSwipeComp
         canSwipeHorizontal(params.swipeX.value, params.velocityX, SWIPE_CONFIG.THRESHOLD_X)
       ) {
         handleGesture(SwipeDirection.Horizontal, params);
-        runOnJS(setTimeout)(handleSwipeComplete, SWIPE_CONFIG.TIMEOUT);
+        scheduleOnRN(delayedComplete);
       } else {
         resetGesture(params);
       }

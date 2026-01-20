@@ -16,10 +16,10 @@ module.exports = {
     {
       name: "@storybook/addon-react-native-web",
       options: {
-        modulesToTranspile: ["react-native-reanimated"],
+        modulesToTranspile: ["react-native-reanimated", "react-native-worklets"],
         babelPlugins: [
           "@babel/plugin-transform-export-namespace-from",
-          "react-native-reanimated/plugin",
+          "react-native-worklets/plugin",
         ],
       },
     },
