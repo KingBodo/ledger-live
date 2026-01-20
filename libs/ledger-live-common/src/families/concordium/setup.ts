@@ -3,6 +3,7 @@ import { createBridges } from "@ledgerhq/coin-concordium/bridge/index";
 import concordiumResolver from "@ledgerhq/coin-concordium/signer";
 import type { ConcordiumCoinConfig } from "@ledgerhq/coin-concordium/types";
 import { ConcordiumAccount, Transaction, TransactionStatus } from "@ledgerhq/coin-concordium/types";
+import makeCliTools from "@ledgerhq/coin-concordium/test/cli";
 import Concordium from "@ledgerhq/hw-app-concordium";
 import Transport from "@ledgerhq/hw-transport";
 import { getEnv } from "@ledgerhq/live-env";
@@ -12,20 +13,8 @@ import { CreateSigner, createResolver, executeWithSigner } from "../../bridge/se
 import { getCurrencyConfiguration } from "../../config";
 import type { Resolver } from "../../hw/getAddress/types";
 
-const createSigner: CreateSigner<ConcordiumSigner> = (transport: Transport) => {
-  const hwApp = new Concordium(transport);
-
-  return {
-    ...hwApp,
-    signCredentialDeployment: async (
-      payload: any,
-      path: string,
-      metadata?: { isNew?: boolean; address?: string },
-    ): Promise<{ signature: string[] }> => {
-      const signature = await hwApp.signCredentialDeployment(payload, path, metadata);
-      return { signature: [signature] };
-    },
-  } as ConcordiumSigner;
+const createSigner: CreateSigner<ConcordiumSigner> = (transport: Transport): ConcordiumSigner => {
+  return new Concordium(transport);
 };
 
 const getCurrencyConfig = (currency?: CryptoCurrency) => {
@@ -42,7 +31,6 @@ const bridge: Bridge<Transaction, ConcordiumAccount, TransactionStatus> = getEnv
 
 const resolver: Resolver = createResolver(createSigner, concordiumResolver);
 
-// TODO: Add CLI tools when available
-const cliTools = undefined;
+const cliTools = makeCliTools();
 
 export { bridge, cliTools, resolver };

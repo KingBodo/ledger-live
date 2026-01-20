@@ -19,11 +19,14 @@
     "jest-message-util"
   ],
   "ignoreUnimported": [
-    "src/network/mock-network.ts",
     "src/test/bot-specs.ts",
-    "src/types/assets.ts"
+    "src/test/concordiumTestUtils.ts",
+    "src/types/assets.ts",
+    "src/types/errors.ts"
   ],
   "ignoreUnused": [
-    "@ledgerhq/devices"
+    "@ledgerhq/devices",
+    "@ledgerhq/hw-transport",
+    "@ledgerhq/live-env"
   ]
 }
