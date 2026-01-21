@@ -58,9 +58,12 @@
     "unimported": "unimported"
   },
   "devDependencies": {
-    "@types/jest": "catalog:",
-    "jest": "catalog:",
+    "@swc/core": "catalog:",
     "@swc/jest": "catalog:",
-    "@swc/core": "catalog:"
+    "@types/jest": "catalog:",
+    "jest": "catalog:"
+  },
+  "dependencies": {
+    "cipherscan": "github:Kenbak/cipherscan#b75881b434bb5a38cf26a02a97e09a5c011bcc5e"
   }
 }

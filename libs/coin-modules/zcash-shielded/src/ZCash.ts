@@ -1,3 +1,5 @@
+import ZcashWASM from "cipherscan/packages/zcash-decoder";
+
 /**
  * ZCash API
  */
@@ -19,11 +21,23 @@ export default class ZCash {
   /**
    * Decrypts a ZCash shielded - i.e., encrypted - transaction.
    *
-   * @param encryptedTransaction string raw string representing an encrypted transaction.
-   * @return a decrypted transaction
+   * @param rawHexTransaction string, raw string representing an encrypted transaction.
+   * @param viewingKey string, the UFVK - unified full viewing key.
+   * @return DecryptedOutput, a decrypted transaction
    */
-  async decryptTransaction(encryptedTransaction: string): Promise<string> {
-    return `decrypted_${encryptedTransaction}`;
+  async decryptTransaction(
+    rawHexTransaction: string,
+    viewingKey: string,
+  ): Promise<{
+    /** The decrypted memo text */
+    memo: string;
+    /** Amount in ZEC */
+    amount: number;
+  }> {
+    // Initialize WASM module
+    const wasm = await ZcashWASM.init();
+    const result = await wasm.decryptMemo(rawHexTransaction, viewingKey);
+    return result;
   }
 
   /**
