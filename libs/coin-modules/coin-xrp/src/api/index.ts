@@ -1,6 +1,5 @@
 import {
   Api,
-  Block,
   BlockInfo,
   Cursor,
   Page,
@@ -22,8 +21,9 @@ import {
   craftTransaction,
   craftRawTransaction,
   estimateFees,
-  getBalance,
   getAccountInfo,
+  getBalance,
+  getBlock,
   getNextValidSequence,
   lastBlock,
   listOperations,
@@ -45,9 +45,7 @@ export function createApi(config: XrpConfig): Api<XrpMapMemo> {
     lastBlock,
     listOperations: operations,
     validateIntent,
-    getBlock(_height): Promise<Block> {
-      throw new Error("getBlock is not supported");
-    },
+    getBlock,
     getBlockInfo(_height: number): Promise<BlockInfo> {
       throw new Error("getBlockInfo is not supported");
     },
