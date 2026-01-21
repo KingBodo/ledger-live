@@ -17,7 +17,12 @@ function FearAndGreedCard({ data, onPress }: FearAndGreedCardProps) {
   const translationKey = getFearAndGreedTranslationKey(value);
 
   return (
-    <Tile appearance="card" lx={{ width: "s96", flexGrow: 1 }} onPress={onPress}>
+    <Tile
+      appearance="card"
+      lx={{ width: "s96", flexGrow: 1 }}
+      onPress={onPress}
+      testID="fear-and-greed-card"
+    >
       <FearAndGreedArc value={value} />
       <TileContent>
         <TileTitle>{t("fearAndGreed.title")}</TileTitle>
