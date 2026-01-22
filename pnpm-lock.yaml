@@ -361,6 +361,9 @@ patchedDependencies:
   buffer@6.0.3:
     hash: 42321bf7b7c77317e644bb216138271640fb39808e74312037dac216f4b9bc5d
     path: patches/buffer@6.0.3.patch
+  cipherscan@1.0.0:
+    hash: 970634046d12152f7cf273be0376c40f9107ffb96644421e6fee0294d259a0a8
+    path: patches/cipherscan@1.0.0.patch
   detox@20.46.0:
     hash: b7fe5cdd8646c24964cf1d3ab9e7a18465d5ac243ed898632769ddbb4796ec14
     path: patches/detox@20.46.0.patch
@@ -5209,7 +5212,7 @@ importers:
     dependencies:
       cipherscan:
         specifier: github:Kenbak/cipherscan#b75881b434bb5a38cf26a02a97e09a5c011bcc5e
-        version: https://codeload.github.com/Kenbak/cipherscan/tar.gz/b75881b434bb5a38cf26a02a97e09a5c011bcc5e
+        version: https://codeload.github.com/Kenbak/cipherscan/tar.gz/b75881b434bb5a38cf26a02a97e09a5c011bcc5e(patch_hash=970634046d12152f7cf273be0376c40f9107ffb96644421e6fee0294d259a0a8)
     devDependencies:
       '@swc/core':
         specifier: 'catalog:'
@@ -56103,7 +56106,7 @@ snapshots:
       inherits: 2.0.4
       safe-buffer: 5.2.1
 
-  cipherscan@https://codeload.github.com/Kenbak/cipherscan/tar.gz/b75881b434bb5a38cf26a02a97e09a5c011bcc5e:
+  cipherscan@https://codeload.github.com/Kenbak/cipherscan/tar.gz/b75881b434bb5a38cf26a02a97e09a5c011bcc5e(patch_hash=970634046d12152f7cf273be0376c40f9107ffb96644421e6fee0294d259a0a8):
     dependencies:
       '@mayaprotocol/zcash-js': 1.0.7
       '@types/pg': 8.16.0
