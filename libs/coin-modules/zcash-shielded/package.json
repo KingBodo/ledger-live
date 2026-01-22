@@ -61,7 +61,8 @@
     "@swc/core": "catalog:",
     "@swc/jest": "catalog:",
     "@types/jest": "catalog:",
-    "jest": "catalog:"
+    "jest": "catalog:",
+    "msw": "catalog:"
   },
   "dependencies": {
     "cipherscan": "github:LedgerHQ/cipherscan"
