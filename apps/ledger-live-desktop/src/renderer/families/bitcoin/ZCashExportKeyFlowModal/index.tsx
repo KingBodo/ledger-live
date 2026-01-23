@@ -11,7 +11,7 @@ type State = {
 };
 
 const INITIAL_STATE: State = {
-  stepId: "intro",
+  stepId: "birthday",
   isUfvkExported: false,
   ufvkExportError: null,
 };
@@ -43,7 +43,7 @@ const ExportKeyModal = () => {
   };
 
   const { stepId } = state;
-  const isModalLocked = ["device", "export", "confirmation"].includes(stepId);
+  const isModalLocked = ["device", "confirmation"].includes(stepId);
 
   return (
     <Modal

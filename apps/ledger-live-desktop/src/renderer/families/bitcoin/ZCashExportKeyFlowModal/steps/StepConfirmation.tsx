@@ -8,8 +8,8 @@ import Button from "~/renderer/components/Button";
 import RetryButton from "~/renderer/components/RetryButton";
 import ErrorDisplay from "~/renderer/components/ErrorDisplay";
 import SuccessDisplay from "~/renderer/components/SuccessDisplay";
-import BroadcastErrorDisclaimer from "~/renderer/components/BroadcastErrorDisclaimer";
 import type { StepProps } from "../types";
+import { Text, Alert } from "@ledgerhq/react-ui";
 
 const Container = styled(Box).attrs(() => ({
   alignItems: "center",
@@ -27,14 +27,51 @@ function StepConfirmation({ t, error }: Readonly<StepProps>) {
       <Container>
         <TrackPage
           category="Export ZCash key"
-          name="Step Confirmation"
+          name="Step Confirmation Success"
           flow="exportUfvk"
-          action="export"
           currency="zcash"
         />
         <SuccessDisplay
           title={<Trans i18nKey="zcash.shielded.flows.export.steps.confirmation.success.title" />}
           description={multiline(t("zcash.shielded.flows.export.steps.confirmation.success.text"))}
+        />
+        <div style={{ marginBottom: 12, marginTop: 12 }}>
+          <Alert
+            type={"info"}
+            containerProps={{ p: 12, borderRadius: 8 }}
+            renderContent={() => (
+              <Text
+                variant="paragraphLineHeight"
+                fontWeight="semiBold"
+                color="neutral.c100"
+                fontSize={13}
+              >
+                <Trans i18nKey="zcash.shielded.flows.export.steps.confirmation.success.info.text" />
+                <b>
+                  {" "}
+                  <Trans i18nKey="zcash.shielded.flows.export.steps.confirmation.success.info.cta" />
+                </b>
+              </Text>
+            )}
+          />
+        </div>
+        <Alert
+          type={"warning"}
+          containerProps={{ p: 12, borderRadius: 8 }}
+          renderContent={() => (
+            <Text
+              variant="paragraphLineHeight"
+              fontWeight="semiBold"
+              color="neutral.c100"
+              fontSize={13}
+            >
+              <Trans i18nKey="zcash.shielded.flows.export.steps.confirmation.success.warning.text" />
+              <b>
+                {" "}
+                <Trans i18nKey="zcash.shielded.flows.export.steps.confirmation.success.warning.cta" />
+              </b>
+            </Text>
+          )}
         />
       </Container>
     );
@@ -42,14 +79,10 @@ function StepConfirmation({ t, error }: Readonly<StepProps>) {
     return (
       <Container>
         <TrackPage
-          category="ZCash Shielded"
+          category="Export ZCash key"
           name="Step Confirmation Error"
           flow="exportUfvk"
-          action="export"
           currency="zcash"
-        />
-        <BroadcastErrorDisclaimer
-          title={<Trans i18nKey="zcash.shielded.flows.export.steps.confirmation.error.text" />}
         />
         <ErrorDisplay error={error} withExportLogs />
       </Container>
@@ -63,7 +96,13 @@ export function StepConfirmationFooter({ onRetry, error, closeModal }: Readonly<
       <Button data-testid="modal-close-button" ml={2} onClick={closeModal}>
         <Trans i18nKey="common.close" />
       </Button>
-      {error ? <RetryButton primary ml={2} onClick={onRetry} /> : null}
+      {error ? (
+        <RetryButton primary ml={2} onClick={onRetry} />
+      ) : (
+        <Button id="export-key-start-sync-button" primary onClick={closeModal}>
+          <Trans i18nKey="zcash.shielded.startSync" />
+        </Button>
+      )}
     </Box>
   );
 }

@@ -13,12 +13,13 @@ import { getCurrentDevice } from "~/renderer/reducers/devices";
 import { openModal } from "~/renderer/actions/modals";
 import Stepper from "~/renderer/components/Stepper";
 import { closeModal } from "~/renderer/actions/modals";
-import StepIntro, { StepExportFooter } from "./steps/StepIntro";
-import StepConnectDevice from "./steps/StepConnectDevice";
+import StepBirthday from "./steps/StepBirthday";
 import StepConfirmation, { StepConfirmationFooter } from "./steps/StepConfirmation";
 import logger from "~/renderer/logger";
 import { BitcoinAccount } from "@ledgerhq/live-common/families/bitcoin/types";
-import StepExport from "./steps/StepExport";
+import { ContinueFooter } from "./shared/ContinueFooter";
+import StepUfvk from "./steps/StepUfvk";
+import StepDevice from "./steps/StepDevice";
 
 export type Data = {
   account: BitcoinAccount;
@@ -44,21 +45,24 @@ type Props = OwnProps & StateProps;
 
 const steps: Array<StepperProps> = [
   {
-    id: "intro",
+    id: "birthday",
     label: <Trans i18nKey="zcash.shielded.flows.export.breadcrumbs.0" />,
-    component: StepIntro,
+    component: StepBirthday,
     noScroll: true,
-    footer: StepExportFooter,
+    footer: ContinueFooter,
+  },
+  {
+    id: "ufvk",
+    label: <Trans i18nKey="zcash.shielded.flows.export.breadcrumbs.1" />,
+    component: StepUfvk,
+    noScroll: true,
+    footer: ContinueFooter,
   },
   {
     id: "device",
-    label: <Trans i18nKey="zcash.shielded.flows.export.breadcrumbs.1" />,
-    component: StepConnectDevice,
-  },
-  {
-    id: "export",
     label: <Trans i18nKey="zcash.shielded.flows.export.breadcrumbs.2" />,
-    component: StepExport,
+    component: StepDevice,
+    noScroll: true,
   },
   {
     id: "confirmation",
@@ -97,7 +101,7 @@ const Body = ({
 
   const handleRetry = useCallback(() => {
     onUfvkExported(false, null);
-    onChangeStepId("export");
+    onChangeStepId("ufvk");
   }, [onUfvkExported, onChangeStepId]);
 
   const handleUfvkExportError = useCallback(

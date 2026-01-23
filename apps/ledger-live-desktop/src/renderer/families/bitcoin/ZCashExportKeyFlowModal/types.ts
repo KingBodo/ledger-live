@@ -4,10 +4,11 @@ import { Step } from "~/renderer/components/Stepper";
 import { AccountLike } from "@ledgerhq/types-live";
 import { OpenModal } from "~/renderer/actions/modals";
 
-export type StepId = "intro" | "device" | "export" | "confirmation";
+export type StepId = "birthday" | "ufvk" | "device" | "confirmation";
 
 export type StepProps = {
   t: TFunction;
+  stepId: StepId;
   device: Device | undefined | null;
   account: AccountLike | undefined | null;
   isUfvkExported: boolean;

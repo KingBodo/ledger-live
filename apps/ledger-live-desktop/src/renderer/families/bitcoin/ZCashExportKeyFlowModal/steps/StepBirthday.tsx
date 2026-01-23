@@ -5,7 +5,6 @@ import styled from "styled-components";
 import { Text, Alert } from "@ledgerhq/react-ui";
 import TrackPage from "~/renderer/analytics/TrackPage";
 import Box from "~/renderer/components/Box";
-import Button from "~/renderer/components/Button";
 import type { StepProps } from "../types";
 
 const Container = styled(Box).attrs(() => ({
@@ -18,16 +17,15 @@ const Container = styled(Box).attrs(() => ({
   justify-content: ${p => (p.shouldSpace ? "space-between" : "center")};
 `;
 
-function StepIntro({ account }: Readonly<StepProps>) {
+function StepBirthday({ account }: Readonly<StepProps>) {
   invariant(account, "account required");
 
   return (
     <Container>
       <TrackPage
         category="Export ZCash key"
-        name="Step export"
+        name="Step birthday"
         flow="exportUfvk"
-        action="export"
         currency="zcash"
       />
       <Alert
@@ -40,7 +38,11 @@ function StepIntro({ account }: Readonly<StepProps>) {
             color="neutral.c100"
             fontSize={13}
           >
-            <Trans i18nKey="zcash.shielded.flows.export.steps.intro.text" />
+            <Trans i18nKey="zcash.shielded.flows.export.steps.birthday.text" />
+            <b>
+              {" "}
+              <Trans i18nKey="zcash.shielded.flows.export.steps.birthday.cta" />
+            </b>
           </Text>
         )}
       />
@@ -48,19 +50,4 @@ function StepIntro({ account }: Readonly<StepProps>) {
   );
 }
 
-export function StepExportFooter({ account, transitionTo, closeModal }: Readonly<StepProps>) {
-  invariant(account, "account required");
-
-  return (
-    <Box horizontal>
-      <Button mr={1} secondary onClick={closeModal}>
-        <Trans i18nKey="common.cancel" />
-      </Button>
-      <Button id="export-key-continue-button" primary onClick={() => transitionTo("device")}>
-        <Trans i18nKey="common.continue" />
-      </Button>
-    </Box>
-  );
-}
-
-export default StepIntro;
+export default StepBirthday;

@@ -17,8 +17,8 @@ describe("ZCash Export UFVK - Body", () => {
     wired: false,
   };
 
-  it("should show intro step", () => {
-    const stepId: StepId = "intro";
+  it("should show birthday step", () => {
+    const stepId: StepId = "birthday";
 
     render(
       <Body
@@ -80,7 +80,7 @@ describe("ZCash Export UFVK - Body", () => {
   });
 
   it("should show UFVK step", async () => {
-    const stepId: StepId = "export";
+    const stepId: StepId = "ufvk";
 
     // Mock the bridge to prevent errors from the useEffect
     const mockReceive = jest.fn(() => ({
