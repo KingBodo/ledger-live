@@ -15,6 +15,8 @@ import { openURL } from "~/renderer/linking";
 import { useLocalizedUrl } from "~/renderer/hooks/useLocalizedUrls";
 import { StepProps } from "../types";
 import { SectionAccounts } from "../components/SectionAccounts";
+import GetItOnGooglePlayImage from "~/renderer/modals/ProtectDiscover/images/get_it_on_google_play.png";
+import GetItOnAppleStoreImage from "~/renderer/modals/ProtectDiscover/images/get_it_on_apple_store.png";
 
 const getErrorMessage = (error: unknown) => {
   if (error instanceof UserRefusedOnDevice || error instanceof LockedDeviceError) {
@@ -87,6 +89,19 @@ export default function StepOnboard({
                   </Trans>
                 </Text>
               </Alert>
+              <AppStoreSection mt={4} alignItems="center">
+                <Text variant="small" color="neutral.c70" mb={3}>
+                  <Trans i18nKey="families.concordium.addAccount.identity.downloadApp" />
+                </Text>
+                <AppStoreLinks horizontal justifyContent="center">
+                  <AppStoreLink onClick={() => openURL(urls.concordium.playStore)}>
+                    <AppStoreImage src={GetItOnGooglePlayImage} alt="Get it on Google Play" />
+                  </AppStoreLink>
+                  <AppStoreLink onClick={() => openURL(urls.concordium.appStore)}>
+                    <AppStoreImage src={GetItOnAppleStoreImage} alt="Get it on Apple Store" />
+                  </AppStoreLink>
+                </AppStoreLinks>
+              </AppStoreSection>
             </Box>
           </Box>
         );
@@ -219,4 +234,22 @@ const AcknowledgmentList = styled.ul`
   list-style-type: disc;
   padding-left: 30px;
   padding-right: 30px;
+`;
+
+const AppStoreSection = styled(Box)`
+  width: 100%;
+`;
+
+const AppStoreLinks = styled(Box)`
+  gap: 12px;
+`;
+
+const AppStoreLink = styled.a`
+  cursor: pointer;
+  display: flex;
+`;
+
+const AppStoreImage = styled.img`
+  height: 40px;
+  width: auto;
 `;

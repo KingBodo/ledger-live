@@ -5949,6 +5949,7 @@
           "init": "Pressing Allow means you’re ready to continue to the KYC identity check needed to verify your account.",
           "scanQRCode": "Scan the QR code with your mobile device to connect your Concordium ID App. <0>Learn more</0>",
           "ledgerSeedWarning": "<0>DO NOT</0> use your Ledger Seed for Concordium ID App.",
+          "downloadApp": "Download Concordium ID App",
           "connecting": "Connecting to Concordium ID App...",
           "onboarded": "Onboarded accounts",
           "success": "Successfully connected to Concordium ID App.",
