@@ -30,6 +30,11 @@ export const buildSignOperation =
           account.currency,
         );
 
+        const lastOpSeqNumber =
+          account.pendingOperations[0]?.transactionSequenceNumber ??
+          account.operations[0]?.transactionSequenceNumber ??
+          new BigNumber(0);
+
         // Determine transaction type based on memo
         const transactionType = transaction.memo
           ? AccountTransactionType.TransferWithMemo
@@ -95,7 +100,7 @@ export const buildSignOperation =
           senders: [account.freshAddress],
           recipients: [transaction.recipient],
           date: new Date(),
-          transactionSequenceNumber: new BigNumber(nextSequenceNumber),
+          transactionSequenceNumber: lastOpSeqNumber.plus(1),
           extra: {},
         };
 

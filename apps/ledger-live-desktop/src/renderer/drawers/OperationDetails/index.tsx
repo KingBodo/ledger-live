@@ -692,7 +692,7 @@ const OpDetails = (
   },
 ) => {
   const { operation, account, parentAccount, ...rest } = props;
-  if (!operation || !account || !operation) return null;
+  if (!operation || !account) return null;
   return (
     <OperationD account={account} parentAccount={parentAccount} operation={operation} {...rest} />
   );
