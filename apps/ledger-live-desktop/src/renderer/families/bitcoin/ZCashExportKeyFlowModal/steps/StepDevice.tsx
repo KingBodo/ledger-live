@@ -13,12 +13,15 @@ import useTheme from "~/renderer/hooks/useTheme";
 import Box from "~/renderer/components/Box";
 import { renderVerifyUnwrapped, Title } from "~/renderer/components/DeviceAction/rendering";
 import TrackPage from "~/renderer/analytics/TrackPage";
+import Button from "~/renderer/components/Button";
+import RetryButton from "~/renderer/components/RetryButton";
 import type { StepProps } from "../types";
+import ErrorDisplay from "~/renderer/components/ErrorDisplay";
+import { Container } from "../shared/Container";
 
 export default function StepDevice(props: StepProps) {
   const { account } = props;
   const [deviceIsReady, setDeviceIsReady] = useState(false);
-
   const mainAccount = account ? getMainAccount(account) : null;
   const action = useConnectAppAction();
 
@@ -43,8 +46,9 @@ export default function StepDevice(props: StepProps) {
 }
 
 const StepExport = (props: StepProps) => {
-  const { account, device, isUfvkExported, transitionTo, onUfvkExported, onUfvkExportError } =
-    props;
+  const { account, device, transitionTo, onUfvkChanged, ufvk, ufvkExportError } = props;
+
+  const [ufvkRequestSent, setUfvkRequestSent] = useState(false);
 
   const mainAccount = account ? getMainAccount(account) : null;
   invariant(account && mainAccount, "No account given");
@@ -54,26 +58,38 @@ const StepExport = (props: StepProps) => {
       if (!device) {
         throw new DisconnectedDevice();
       }
-
       await firstValueFrom(
         getAccountBridge(mainAccount).receive(mainAccount, {
           deviceId: device.deviceId,
           verify: true,
         }),
-      );
-
-      onUfvkExported("ufvk");
+      ).finally(() => setUfvkRequestSent(true));
+      onUfvkChanged("ufvk");
       transitionTo("confirmation");
     } catch (error) {
-      onUfvkExportError(error as Error);
+      onUfvkChanged("", error as Error);
     }
-  }, [device, mainAccount, transitionTo, onUfvkExported, onUfvkExportError]);
+  }, [device, mainAccount, transitionTo, onUfvkChanged]);
 
   useEffect(() => {
-    if (!isUfvkExported) {
+    if (!ufvk && !ufvkExportError && !ufvkRequestSent) {
       requestUfvkFromDevice();
     }
-  }, [isUfvkExported, requestUfvkFromDevice]);
+  }, [ufvk, ufvkExportError, requestUfvkFromDevice]);
+
+  if (ufvkExportError) {
+    return (
+      <Container>
+        <TrackPage
+          category="Export ZCash key"
+          name="Step Confirmation Error"
+          flow="exportUfvk"
+          currency="zcash"
+        />
+        <ErrorDisplay error={ufvkExportError} withExportLogs />
+      </Container>
+    );
+  }
 
   return (
     <Box px={2}>
@@ -105,3 +121,17 @@ const ExportUfvkOnDevice = ({ device }: { device: Device }) => {
     </>
   );
 };
+
+export function StepDeviceFooter({ onRetry, error, closeModal }: Readonly<StepProps>) {
+  if (error) {
+    return (
+      <Box horizontal alignItems="right">
+        <Button data-testid="modal-close-button" ml={2} onClick={closeModal}>
+          <Trans i18nKey="common.close" />
+        </Button>
+        <RetryButton primary ml={2} onClick={onRetry} />
+      </Box>
+    );
+  }
+  return null;
+}

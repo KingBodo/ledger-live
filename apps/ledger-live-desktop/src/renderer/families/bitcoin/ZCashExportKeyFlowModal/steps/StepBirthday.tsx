@@ -1,7 +1,6 @@
-import React, { useCallback, useState } from "react";
+import React from "react";
 import invariant from "invariant";
 import { Trans } from "react-i18next";
-import styled from "styled-components";
 import { Text, Alert } from "@ledgerhq/react-ui";
 import { Checkbox } from "@ledgerhq/lumen-ui-react";
 import TrackPage from "~/renderer/analytics/TrackPage";
@@ -9,41 +8,18 @@ import Box from "~/renderer/components/Box";
 import Label from "~/renderer/components/Label";
 import type { StepProps } from "../types";
 import { DatePicker } from "../shared/DatePicker";
+import { Container } from "../shared/Container";
 
-const ZCASH_ACTIVATION_DATE = new Date("2016-10-28");
-
-const Container = styled(Box).attrs(() => ({
-  grow: true,
-  color: "neutral.c100",
-}))<{
-  shouldSpace?: boolean;
-}>`
-  justify-content: ${p => (p.shouldSpace ? "space-between" : "center")};
-  align-items: ${p => p.alignItems || "center"};
-`;
-
-function StepBirthday({ t, account }: Readonly<StepProps>) {
+function StepBirthday({
+  t,
+  account,
+  birthday,
+  invalidBirthday,
+  syncFromZero,
+  handleBirthdayChange,
+  handleSyncFromZero,
+}: Readonly<StepProps>) {
   invariant(account, "account required");
-
-  const today = new Date();
-  const [birthday, setBirthday] = useState<string>(today.toISOString().split("T")[0]);
-  const [invalidBirthday, setInvalidBirthday] = useState<string | undefined>(undefined);
-  const [isSyncFromZeroEnabled, setIsSyncFromZeroEnabled] = useState<boolean>(false);
-  const [syncFromZero, setSyncFromZero] = useState<boolean>(false);
-
-  const handleBirthdayChange = useCallback((value: string) => {
-    setBirthday(value);
-    if (isNaN(new Date(value).getDate()) || new Date(value) < ZCASH_ACTIVATION_DATE) {
-      setInvalidBirthday(t("zcash.shielded.flows.export.steps.birthday.error"));
-      return;
-    }
-    setInvalidBirthday(undefined);
-  }, []);
-
-  const handleSyncFromZero = useCallback(() => {
-    setIsSyncFromZeroEnabled(!isSyncFromZeroEnabled);
-    setSyncFromZero(!syncFromZero);
-  }, [syncFromZero]);
 
   return (
     <Container alignItems="flex-start">
@@ -75,7 +51,7 @@ function StepBirthday({ t, account }: Readonly<StepProps>) {
         <Label>{t("zcash.shielded.flows.export.steps.birthday.label")}</Label>
         <DatePicker
           value={birthday}
-          disabled={isSyncFromZeroEnabled}
+          disabled={syncFromZero}
           error={!!invalidBirthday}
           errorMessage={t("zcash.shielded.flows.export.steps.birthday.error")}
           onChange={handleBirthdayChange}

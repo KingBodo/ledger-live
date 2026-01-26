@@ -6,8 +6,7 @@ import { TFunction } from "i18next";
 import { createStructuredSelector } from "reselect";
 import { SyncSkipUnderPriority } from "@ledgerhq/live-common/bridge/react/index";
 import Track from "~/renderer/analytics/Track";
-import { UserRefusedOnDevice } from "@ledgerhq/errors";
-import { StepId, StepperProps } from "./types";
+import { StepId, StepperProps, StepProps } from "./types";
 import { Device } from "@ledgerhq/live-common/hw/actions/types";
 import { getCurrentDevice } from "~/renderer/reducers/devices";
 import { openModal } from "~/renderer/actions/modals";
@@ -15,11 +14,10 @@ import Stepper from "~/renderer/components/Stepper";
 import { closeModal } from "~/renderer/actions/modals";
 import StepBirthday from "./steps/StepBirthday";
 import StepConfirmation, { StepConfirmationFooter } from "./steps/StepConfirmation";
-import logger from "~/renderer/logger";
 import { BitcoinAccount } from "@ledgerhq/live-common/families/bitcoin/types";
 import { ContinueFooter } from "./shared/ContinueFooter";
 import StepUfvk from "./steps/StepUfvk";
-import StepDevice from "./steps/StepDevice";
+import StepDevice, { StepDeviceFooter } from "./steps/StepDevice";
 
 export type Data = {
   account: BitcoinAccount;
@@ -27,12 +25,18 @@ export type Data = {
 
 type OwnProps = {
   stepId: StepId;
-  isUfvkExported: boolean;
-  ufvkExportError: Error | undefined | null;
-  onChangeStepId: (stepId: StepId) => void;
-  onUfvkExported: (isUfvkExported: boolean, error?: Error | null) => void;
-  onClose: () => void;
   params: Data;
+  onClose: () => void;
+  ufvk: string;
+  ufvkExportError: Error | undefined | null;
+  onStepIdChanged: (stepId: StepId) => void;
+  onUfvkChanged: (ufvk: string, error?: Error | null) => void;
+  onRetry: () => void;
+  birthday: string;
+  invalidBirthday: boolean;
+  syncFromZero: boolean;
+  handleBirthdayChange: (value: string) => void;
+  handleSyncFromZero: () => void;
 };
 
 type StateProps = {
@@ -57,12 +61,14 @@ const steps: Array<StepperProps> = [
     component: StepUfvk,
     noScroll: true,
     footer: ContinueFooter,
+    onBack: ({ transitionTo }: StepProps) => transitionTo("birthday"),
   },
   {
     id: "device",
     label: <Trans i18nKey="zcash.shielded.flows.export.breadcrumbs.2" />,
     component: StepDevice,
     noScroll: true,
+    footer: StepDeviceFooter,
   },
   {
     id: "confirmation",
@@ -81,56 +87,32 @@ const mapDispatchToProps = {
 };
 
 const Body = ({
-  stepId,
-  isUfvkExported,
-  ufvkExportError,
-  onChangeStepId,
-  onUfvkExported,
-  closeModal,
-  params,
   t,
+  params,
   device,
+  stepId,
+  closeModal,
+  ufvk,
+  ufvkExportError,
+  onStepIdChanged,
+  onUfvkChanged,
+  onRetry,
+  birthday,
+  invalidBirthday,
+  syncFromZero,
+  handleBirthdayChange,
+  handleSyncFromZero,
 }: Props) => {
   const { account } = params;
 
-  const handleStepChange = useCallback((s: StepperProps) => onChangeStepId(s.id), [onChangeStepId]);
+  const handleStepChange = useCallback(
+    (s: StepperProps) => onStepIdChanged(s.id),
+    [onStepIdChanged],
+  );
 
   const handleCloseModal = useCallback(() => {
     closeModal("MODAL_ZCASH_EXPORT_KEY");
   }, [closeModal]);
-
-  const handleRetry = useCallback(() => {
-    onUfvkExported(false, null);
-    onChangeStepId("ufvk");
-  }, [onUfvkExported, onChangeStepId]);
-
-  const handleUfvkExportError = useCallback(
-    (error: Error) => {
-      if (!(error instanceof UserRefusedOnDevice)) {
-        logger.critical(error);
-      }
-
-      onUfvkExported(false, error);
-      onChangeStepId("confirmation");
-    },
-    [onUfvkExported, onChangeStepId],
-  );
-
-  const handleUfvkExported = useCallback(
-    (ufvk: string) => {
-      if (!account) return;
-      // TODO: Add UFVK to the account
-      console.log(`add ufvk to account: ${ufvk}`);
-      // dispatch(updateAccount({ ...account, privateInfo }));
-      // dispatch(
-      //   updateAccountWithUpdater(account.id, account => {
-      //     return account;
-      //   }),
-      // );
-      onUfvkExported(true);
-    },
-    [account, onUfvkExported],
-  );
 
   // const error = ufvkExportError || bridgeError;
   const error = ufvkExportError;
@@ -152,14 +134,19 @@ const Body = ({
     disabledSteps: [],
     hideBreadcrumb: false,
     error,
-    isUfvkExported,
-    onRetry: handleRetry,
-    onClose: handleCloseModal,
-    onStepChange: handleStepChange,
-    onUfvkExported: handleUfvkExported,
-    onUfvkExportError: handleUfvkExportError,
     closeModal: handleCloseModal,
     openModal,
+    onRetry,
+    onClose: handleCloseModal,
+    ufvk,
+    ufvkExportError,
+    onStepChange: handleStepChange,
+    onUfvkChanged,
+    birthday,
+    invalidBirthday,
+    syncFromZero,
+    handleBirthdayChange,
+    handleSyncFromZero,
   };
 
   return (

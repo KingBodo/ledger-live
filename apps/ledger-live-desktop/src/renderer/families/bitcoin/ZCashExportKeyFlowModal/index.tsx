@@ -1,48 +1,48 @@
-import React, { useState } from "react";
+import React, { useCallback, useState } from "react";
 import Modal from "~/renderer/components/Modal";
 import logger from "~/renderer/logger";
 import Body from "./Body";
 import { StepId } from "./types";
-
-type State = {
-  stepId: StepId;
-  isUfvkExported: boolean;
-  ufvkExportError: Error | undefined | null;
-};
-
-const INITIAL_STATE: State = {
-  stepId: "birthday",
-  isUfvkExported: false,
-  ufvkExportError: null,
-};
+import { ZCASH_ACTIVATION_DATE } from "./constants";
+import { UserRefusedOnDevice } from "@ledgerhq/errors";
 
 const ExportKeyModal = () => {
-  const [state, setState] = useState<State>(() => INITIAL_STATE);
+  const [stepId, setStepId] = useState<StepId>("birthday");
+  const [ufvk, setUfvk] = useState<string>("");
+  const [ufvkExportError, setUfvkExportError] = useState<Error | undefined | null>(null);
 
-  const setIsUfvkExported = (newIsUfvkExported: State["isUfvkExported"]) => {
-    setState(prevState => ({ ...prevState, isUfvkExported: newIsUfvkExported }));
+  const today = new Date();
+  const [birthday, setBirthday] = useState(today.toISOString().split("T")[0]);
+  const [invalidBirthday, setInvalidBirthday] = useState(false);
+  const [syncFromZero, setSyncFromZero] = useState(false);
+
+  const handleBirthdayChange = useCallback((value: string) => {
+    setBirthday(value);
+    if (isNaN(new Date(value).getDate()) || new Date(value) < ZCASH_ACTIVATION_DATE) {
+      setInvalidBirthday(true);
+      return;
+    }
+    setInvalidBirthday(false);
+  }, []);
+
+  const handleSyncFromZero = useCallback(() => {
+    setSyncFromZero(!syncFromZero);
+  }, [syncFromZero]);
+
+  const onHandleReset = () => {
+    setStepId("birthday");
+    setUfvk("");
+    setUfvkExportError(null);
   };
 
-  const setExportError = (newExportError: State["ufvkExportError"]) => {
-    setState(prevState => ({ ...prevState, ufvkExportError: newExportError }));
-  };
-
-  const onHandleReset = () => setState({ ...INITIAL_STATE });
-
-  const onHandleStepChange = (stepId: StepId) =>
-    setState(currentState => ({ ...currentState, stepId }));
-
-  const onHandleUfvkExported = (isUfvkExported: boolean, error?: Error | undefined | null) => {
-    // Change error name in the future to "UserRefusdUfvkExport"
-    if (error && error.name !== "UserRefusedAddress") {
+  const handleUfvkChanged = (ufvk: string, error?: Error | undefined | null) => {
+    if (error instanceof UserRefusedOnDevice) {
       logger.critical(error);
     }
-
-    setIsUfvkExported(isUfvkExported);
-    setExportError(error);
+    setUfvkExportError(error);
+    setUfvk(ufvk);
   };
 
-  const { stepId } = state;
   const isModalLocked = ["device", "confirmation"].includes(stepId);
 
   return (
@@ -55,12 +55,18 @@ const ExportKeyModal = () => {
       render={({ onClose, data }) => (
         <Body
           stepId={stepId}
-          isUfvkExported={state.isUfvkExported}
-          ufvkExportError={state.ufvkExportError}
-          onChangeStepId={onHandleStepChange}
-          onUfvkExported={onHandleUfvkExported}
+          ufvk={ufvk}
+          ufvkExportError={ufvkExportError}
+          onStepIdChanged={setStepId}
+          onUfvkChanged={handleUfvkChanged}
+          onRetry={onHandleReset}
           onClose={onClose}
           params={data ?? {}}
+          birthday={birthday}
+          invalidBirthday={invalidBirthday}
+          syncFromZero={syncFromZero}
+          handleBirthdayChange={handleBirthdayChange}
+          handleSyncFromZero={handleSyncFromZero}
         />
       )}
     />
