@@ -10,7 +10,7 @@ export default class ZCash {
   /**
    * Estimates sync time given a start and an end block.
    *
-   * @param {numnber} startBlock starting block
+   * @param {nunber} startBlock starting block
    * @param {number} endBlock end block, usually the latest confirmed block
    * @return {Promise<number>} the estimated sync time
    */
