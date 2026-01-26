@@ -5211,8 +5211,8 @@ importers:
   libs/coin-modules/zcash-shielded:
     dependencies:
       cipherscan:
-        specifier: github:Kenbak/cipherscan#b75881b434bb5a38cf26a02a97e09a5c011bcc5e
-        version: https://codeload.github.com/Kenbak/cipherscan/tar.gz/b75881b434bb5a38cf26a02a97e09a5c011bcc5e(patch_hash=970634046d12152f7cf273be0376c40f9107ffb96644421e6fee0294d259a0a8)
+        specifier: github:LedgerHQ/cipherscan#8c25aa05472c8153d5f801dc126bc0ae414444af
+        version: https://codeload.github.com/LedgerHQ/cipherscan/tar.gz/8c25aa05472c8153d5f801dc126bc0ae414444af(patch_hash=970634046d12152f7cf273be0376c40f9107ffb96644421e6fee0294d259a0a8)
     devDependencies:
       '@swc/core':
         specifier: 'catalog:'
@@ -23269,8 +23269,8 @@ packages:
   cipher-base@1.0.4:
     resolution: {integrity: sha512-Kkht5ye6ZGmwv40uUDZztayT2ThLQGfnj/T71N/XzeZeo3nf8foyW7zGTsPYkEya3m5f3cAypH+qe7YOrM1U2Q==}
 
-  cipherscan@https://codeload.github.com/Kenbak/cipherscan/tar.gz/b75881b434bb5a38cf26a02a97e09a5c011bcc5e:
-    resolution: {tarball: https://codeload.github.com/Kenbak/cipherscan/tar.gz/b75881b434bb5a38cf26a02a97e09a5c011bcc5e}
+  cipherscan@https://codeload.github.com/LedgerHQ/cipherscan/tar.gz/8c25aa05472c8153d5f801dc126bc0ae414444af:
+    resolution: {tarball: https://codeload.github.com/LedgerHQ/cipherscan/tar.gz/8c25aa05472c8153d5f801dc126bc0ae414444af}
     version: 1.0.0
 
   citty@0.1.6:
@@ -52664,7 +52664,7 @@ snapshots:
   '@types/pg@8.16.0':
     dependencies:
       '@types/node': 20.12.12
-      pg-protocol: 1.6.1
+      pg-protocol: 1.11.0
       pg-types: 2.2.0
 
   '@types/pg@8.6.1':
@@ -56106,7 +56106,7 @@ snapshots:
       inherits: 2.0.4
       safe-buffer: 5.2.1
 
-  cipherscan@https://codeload.github.com/Kenbak/cipherscan/tar.gz/b75881b434bb5a38cf26a02a97e09a5c011bcc5e(patch_hash=970634046d12152f7cf273be0376c40f9107ffb96644421e6fee0294d259a0a8):
+  cipherscan@https://codeload.github.com/LedgerHQ/cipherscan/tar.gz/8c25aa05472c8153d5f801dc126bc0ae414444af(patch_hash=970634046d12152f7cf273be0376c40f9107ffb96644421e6fee0294d259a0a8):
     dependencies:
       '@mayaprotocol/zcash-js': 1.0.7
       '@types/pg': 8.16.0

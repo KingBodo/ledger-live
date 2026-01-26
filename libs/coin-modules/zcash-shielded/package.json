@@ -64,6 +64,6 @@
     "jest": "catalog:"
   },
   "dependencies": {
-    "cipherscan": "github:Kenbak/cipherscan#b75881b434bb5a38cf26a02a97e09a5c011bcc5e"
+    "cipherscan": "github:LedgerHQ/cipherscan#8c25aa05472c8153d5f801dc126bc0ae414444af"
   }
 }
