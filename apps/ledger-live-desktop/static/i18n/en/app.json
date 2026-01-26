@@ -7917,7 +7917,10 @@
           "steps": {
             "birthday": {
               "text": "The birth height is the point on the blockchain where your wallet begins scanning for your funds.",
-              "cta": "Learn more"
+              "cta": "Learn more",
+              "label": "Birthday height",
+              "syncFromZero": "This account received shielded ZEC in the past, but I can’t retrieve the birth height. Scan from block 0 (this may take a long time).",
+              "error": "Invalid date"
             },
             "ufvk": {
               "text": "To begin, you must export your Unified Full Viewing Key (UFVK). This action requires your confirmation on your Ledger device."
@@ -7939,7 +7942,11 @@
           }
         }
       },
-      "startSync": "Start sync"
+      "startSync": "Start sync",
+      "datepicker": {
+        "label": "Birthday height",
+        "tooltip": "The birthday height is the point on the blockchain where your wallet begins scanning for your funds."
+      }
     }
   }
 }
