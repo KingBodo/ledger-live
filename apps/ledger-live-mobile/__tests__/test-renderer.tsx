@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { BottomSheetModalProvider } from "@gorhom/bottom-sheet";
 import { initialIdentitiesState } from "@ledgerhq/client-ids/store";
 import { INITIAL_STATE as TRUSTCHAIN_INITIAL_STATE } from "@ledgerhq/ledger-key-ring-protocol/store";
@@ -42,6 +43,7 @@ import { State } from "~/reducers/types";
 import { INITIAL_STATE as WALLET_CONNECT_INITIAL_STATE } from "~/reducers/walletconnect";
 import { INITIAL_STATE as WALLETSYNC_INITIAL_STATE } from "~/reducers/walletSync";
 import { INITIAL_STATE as AUTH_INITIAL_STATE } from "~/reducers/auth";
+import { INITIAL_STATE as SEND_FLOW_INITIAL_STATE } from "~/reducers/sendFlow";
 import StyleProvider from "~/StyleProvider";
 import CustomLiveAppProvider from "./CustomLiveAppProvider";
 import { getFeature } from "./featureFlags";
@@ -71,6 +73,7 @@ const INITIAL_STATE: State = {
   walletconnect: WALLET_CONNECT_INITIAL_STATE,
   walletSync: WALLETSYNC_INITIAL_STATE,
   auth: AUTH_INITIAL_STATE,
+  sendFlow: SEND_FLOW_INITIAL_STATE,
   ...llmRtkApiInitialStates,
 };
 
@@ -128,7 +131,8 @@ function CountervaluesProviders({
 
   return (
     <CountervaluesMarketcapBridgedProvider>
-      <CountervaluesProvider bridge={bridge}>{children}</CountervaluesProvider>
+      {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+      <CountervaluesProvider bridge={bridge}>{children as any}</CountervaluesProvider>
     </CountervaluesMarketcapBridgedProvider>
   );
 }
@@ -159,12 +163,13 @@ function Providers({
   renderType?: RenderType;
 }): React.JSX.Element {
   // Custom live app provider
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const content = withLiveApp ? (
     <CustomLiveAppProvider>
-      <NavigationContainer>{children}</NavigationContainer>
+      <NavigationContainer>{children as any}</NavigationContainer>
     </CustomLiveAppProvider>
   ) : (
-    <NavigationContainer>{children}</NavigationContainer>
+    <NavigationContainer>{children as any}</NavigationContainer>
   );
 
   // Conditionally wraps content with additional providers unless using hook-based rendering
@@ -215,14 +220,14 @@ const customRender = (
     overrideInitialState,
   });
 
-  const ProvidersWrapper: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-    return <Providers store={store}>{children}</Providers>;
+  const ProvidersWrapper = ({ children }: { children: React.ReactNode }) => {
+    return <Providers store={store}>{children as any}</Providers>;
   };
 
   return {
     store,
     user: userEvent.setup(userEventOptions),
-    ...rntlRender(ui, { wrapper: ProvidersWrapper, ...renderOptions }),
+    ...rntlRender(ui as any, { wrapper: ProvidersWrapper as any, ...renderOptions }),
   };
 };
 
@@ -238,10 +243,10 @@ const renderWithReactQuery = (
     overrideInitialState,
   });
 
-  const ProvidersWrapper: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const ProvidersWrapper = ({ children }: { children: React.ReactNode }) => {
     return (
       <Providers store={store} withReactQuery>
-        {children}
+        {children as any}
       </Providers>
     );
   };
@@ -249,7 +254,7 @@ const renderWithReactQuery = (
   return {
     store,
     user: userEvent.setup(userEventOptions),
-    ...rntlRender(ui, { wrapper: ProvidersWrapper, ...renderOptions }),
+    ...rntlRender(ui as any, { wrapper: ProvidersWrapper as any, ...renderOptions }),
   };
 };
 
@@ -263,15 +268,15 @@ const customRenderHook = <Result,>(
   const store = createStore({
     overrideInitialState,
   });
-  const ProvidersWrapper: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const ProvidersWrapper = ({ children }: { children: React.ReactNode }) => {
     return (
       <Providers store={store} renderType={RenderType.HOOK}>
-        {children}
+        {children as any}
       </Providers>
     );
   };
 
-  return { store, ...rntlRenderHook(hook, { wrapper: ProvidersWrapper, ...renderOptions }) };
+  return { store, ...rntlRenderHook(hook, { wrapper: ProvidersWrapper as any, ...renderOptions }) };
 };
 
 const customRenderHookWithLiveAppProvider = <Result,>(
@@ -285,15 +290,15 @@ const customRenderHookWithLiveAppProvider = <Result,>(
     overrideInitialState,
   });
 
-  const ProvidersWrapper: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const ProvidersWrapper = ({ children }: { children: React.ReactNode }) => {
     return (
       <Providers store={store} renderType={RenderType.HOOK} withLiveApp>
-        {children}
+        {children as any}
       </Providers>
     );
   };
 
-  return { store, ...rntlRenderHook(hook, { wrapper: ProvidersWrapper, ...renderOptions }) };
+  return { store, ...rntlRenderHook(hook, { wrapper: ProvidersWrapper as any, ...renderOptions }) };
 };
 
 export const LONG_TIMEOUT = 30000;

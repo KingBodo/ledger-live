@@ -44,7 +44,6 @@ import type {
 } from "@ledgerhq/live-common/families/kaspa/types";
 import BigNumber from "bignumber.js";
 import { Result } from "@ledgerhq/live-common/bridge/useBridgeTransaction";
-import type { SendFlowInitParams } from "@ledgerhq/live-common/flows/send/types";
 import { ScreenName } from "~/const";
 
 export type SendFundsNavigatorStackParamList = {
@@ -386,8 +385,4 @@ export type SendFundsNavigatorStackParamList = {
       | ScreenName.SendSelectDevice
       | ScreenName.SwapForm;
   };
-  [ScreenName.NewSendRecipient]: SendFlowInitParams;
-  [ScreenName.NewSendAmount]: SendFlowInitParams;
-  [ScreenName.NewSendConfirmation]: SendFlowInitParams;
-  [ScreenName.NewSendSignature]: SendFlowInitParams;
 };

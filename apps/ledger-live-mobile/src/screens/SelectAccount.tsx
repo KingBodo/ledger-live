@@ -1,5 +1,5 @@
 import React, { useCallback, useMemo, useState } from "react";
-import { useSelector } from "~/context/hooks";
+import { useSelector, useDispatch } from "~/context/hooks";
 import { accountWithMandatoryTokens, flattenAccounts } from "@ledgerhq/live-common/account/helpers";
 import { Flex } from "@ledgerhq/native-ui";
 import { isAccountEmpty, getAccountSpendableBalance } from "@ledgerhq/live-common/account/index";
@@ -15,6 +15,8 @@ import SafeAreaView from "~/components/SafeAreaView";
 import { AccountLike } from "@ledgerhq/types-live";
 import { withDiscreetMode } from "~/context/DiscreetModeContext";
 import { useNewSendFlowFeature } from "LLM/features/Send/hooks/useNewSendFlowFeature";
+import { openSendFlow } from "~/actions/sendFlow";
+import { getMainAccount } from "@ledgerhq/live-common/account/index";
 
 type Props = StackNavigatorProps<SendFundsNavigatorStackParamList, ScreenName.SendCoin>;
 
@@ -29,6 +31,7 @@ function ReceiveFunds({ navigation, route }: Props) {
   } = route.params || {};
 
   const [error, setError] = useState<Error | undefined>();
+  const dispatch = useDispatch();
 
   const accounts = useSelector(accountsSelector);
   const enhancedAccounts = useMemo(() => {
@@ -67,17 +70,26 @@ function ReceiveFunds({ navigation, route }: Props) {
       if (typeof minBalance !== "undefined" && !isNaN(minBalance) && balance.lte(minBalance)) {
         setError(new NotEnoughBalance());
       } else {
-        // Determine navigation target based on feature flag and account family
-        let targetScreen = next || ScreenName.ReceiveConnectDevice;
-
         // If navigating to Send flow, check if new flow is enabled for this account's family
-        if (next === ScreenName.NewSendRecipient || next === ScreenName.SendSelectRecipient) {
+        if (next === ScreenName.SendSelectRecipient) {
           const accountFamily = getFamilyFromAccount(account, undefined);
           const shouldUseNewFlow = isEnabledForFamily(accountFamily);
-          targetScreen = shouldUseNewFlow
-            ? ScreenName.NewSendRecipient
-            : ScreenName.SendSelectRecipient;
+
+          if (shouldUseNewFlow) {
+            // New flow: Open BottomSheet via Redux
+            const mainAccount = getMainAccount(account, undefined);
+            dispatch(
+              openSendFlow({
+                account,
+                parentAccount: mainAccount !== account ? mainAccount : undefined,
+              }),
+            );
+            return;
+          }
         }
+
+        // Determine navigation target for old flows or non-Send flows
+        const targetScreen = next || ScreenName.ReceiveConnectDevice;
 
         // FIXME: Double check if this works because it seems very weird.
         // 1) "next" does not seem to be passed as a param anywhere
@@ -94,7 +106,15 @@ function ReceiveFunds({ navigation, route }: Props) {
         });
       }
     },
-    [minBalance, navigation, next, route.params, isEnabledForFamily, getFamilyFromAccount],
+    [
+      dispatch,
+      minBalance,
+      navigation,
+      next,
+      route.params,
+      isEnabledForFamily,
+      getFamilyFromAccount,
+    ],
   );
 
   return (

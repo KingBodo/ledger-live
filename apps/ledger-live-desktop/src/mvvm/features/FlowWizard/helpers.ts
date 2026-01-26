@@ -1,10 +1,16 @@
+import type { FlowStep, FlowStepConfig } from "@ledgerhq/live-common/flows/wizard/types";
 import {
   FLOW_NAVIGATION_DIRECTION,
-  type FlowStep,
   type FlowNavigationState,
   type FlowNavigationDirection,
-  type FlowStepConfig,
 } from "./types";
+
+/**
+ * LLD-specific helpers for FlowWizard navigation
+ *
+ * These helpers are specific to LLD's custom navigation system
+ * (not used by LLM which uses React Navigation Stack)
+ */
 
 export type NavigationAction<TStep extends FlowStep, TStepConfig extends FlowStepConfig<TStep>> =
   | { type: "GO_TO_STEP"; step: TStep }

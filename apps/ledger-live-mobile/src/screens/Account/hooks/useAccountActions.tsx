@@ -1,17 +1,18 @@
-import { useMemo } from "react";
+import { useMemo, useCallback } from "react";
 import { AccountLike, Account } from "@ledgerhq/types-live";
 import {
   getAccountCurrency,
   getMainAccount,
   getAccountSpendableBalance,
 } from "@ledgerhq/live-common/account/index";
-import { useSelector } from "~/context/hooks";
+import { useSelector, useDispatch } from "~/context/hooks";
 import { useTranslation } from "~/context/Locale";
 import { useRoute } from "@react-navigation/native";
 import { IconsLegacy } from "@ledgerhq/native-ui";
 import { useRampCatalog } from "@ledgerhq/live-common/platform/providers/RampCatalogProvider/useRampCatalog";
 import { useFeature } from "@ledgerhq/live-common/featureFlags/index";
 import { useNewSendFlowFeature } from "LLM/features/Send/hooks/useNewSendFlowFeature";
+import { openSendFlow } from "~/actions/sendFlow";
 import { DefaultTheme } from "styled-components/native";
 import { NavigatorName, ScreenName } from "~/const";
 import { readOnlyModeEnabledSelector } from "~/reducers/settings";
@@ -38,6 +39,7 @@ export default function useAccountActions({ account, parentAccount, colors }: Pr
   mainActions: ActionButtonEvent[];
   secondaryActions: ActionButtonEvent[];
 } {
+  const dispatch = useDispatch();
   const readOnlyModeEnabled = useSelector(readOnlyModeEnabledSelector);
   const route = useRoute();
   const { t } = useTranslation();
@@ -179,15 +181,31 @@ export default function useAccountActions({ account, parentAccount, colors }: Pr
   const accountFamily = getFamilyFromAccount(account, parentAccount);
   const shouldUseNewFlow = isEnabledForFamily(accountFamily);
 
+  const handleSendPress = useCallback(() => {
+    if (shouldUseNewFlow) {
+      // New flow: Open BottomSheet via Redux
+      dispatch(
+        openSendFlow({
+          account,
+          parentAccount,
+        }),
+      );
+    }
+  }, [dispatch, shouldUseNewFlow, account, parentAccount]);
+
   const SendAction = useMemo(
     () => ({
       id: "send",
-      navigationParams: [
-        NavigatorName.SendFunds,
-        {
-          screen: shouldUseNewFlow ? ScreenName.NewSendRecipient : ScreenName.SendSelectRecipient,
-        },
-      ],
+      ...(shouldUseNewFlow
+        ? { onPress: handleSendPress }
+        : {
+            navigationParams: [
+              NavigatorName.SendFunds,
+              {
+                screen: ScreenName.SendSelectRecipient,
+              },
+            ],
+          }),
       label: t("account.send"),
       event: "AccountSend",
       Icon: IconsLegacy.ArrowTopMedium,
@@ -197,7 +215,7 @@ export default function useAccountActions({ account, parentAccount, colors }: Pr
       },
       ...extraSendActionParams,
     }),
-    [shouldUseNewFlow, extraSendActionParams, t, isZeroBalance],
+    [shouldUseNewFlow, handleSendPress, extraSendActionParams, t, isZeroBalance],
   );
 
   const ReceiveAction = useMemo(

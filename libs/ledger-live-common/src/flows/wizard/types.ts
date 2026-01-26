@@ -1,14 +1,14 @@
 import type { ComponentType } from "react";
 
+/**
+ * Shared types for flow-based wizards across LLD and LLM
+ *
+ * These types are platform-agnostic and used by both platforms:
+ * - LLD uses them with FlowWizardOrchestrator (custom navigation in Dialog)
+ * - LLM uses them with FlowStackNavigator (React Navigation Stack)
+ */
+
 export type FlowStep = string;
-
-export const FLOW_NAVIGATION_DIRECTION = {
-  FORWARD: "FORWARD",
-  BACKWARD: "BACKWARD",
-} as const;
-
-export type FlowNavigationDirection =
-  (typeof FLOW_NAVIGATION_DIRECTION)[keyof typeof FLOW_NAVIGATION_DIRECTION];
 
 export const FLOW_STATUS = {
   IDLE: "IDLE",
@@ -22,20 +22,6 @@ export type FlowStepConfig<TStep extends FlowStep = FlowStep> = Readonly<{
   id: TStep;
   canGoBack: boolean;
   showHeader?: boolean;
-}>;
-
-export type FlowNavigationState<TStep extends FlowStep = FlowStep> = Readonly<{
-  currentStep: TStep;
-  direction: FlowNavigationDirection;
-  stepHistory: TStep[];
-}>;
-
-export type FlowNavigationActions<TStep extends FlowStep = FlowStep> = Readonly<{
-  goToStep: (step: TStep) => void;
-  goToNextStep: () => void;
-  goToPreviousStep: () => void;
-  canGoBack: () => boolean;
-  canGoForward: () => boolean;
 }>;
 
 export type FlowStatusActions = Readonly<{
@@ -57,41 +43,4 @@ export type FlowConfig<
   stepConfigs: Record<TStep, TStepConfig>;
   initialStep?: TStep;
   initialHistory?: TStep[];
-}>;
-
-/**
- * The shape of the FlowWizard's internal navigation context.
- *
- * Flows access this via useFlowWizard() hook.
- */
-export type FlowWizardContextValue<
-  TStep extends FlowStep = FlowStep,
-  TContextValue = unknown,
-  TStepConfig extends FlowStepConfig<TStep> = FlowStepConfig<TStep>,
-> = TContextValue &
-  Readonly<{
-    navigation: FlowNavigationActions<TStep>;
-    currentStep: TStep;
-    direction: FlowNavigationDirection;
-    currentStepConfig: TStepConfig;
-    currentStepRenderer: StepRenderer | null;
-    stepHistory: readonly TStep[];
-  }>;
-
-export type UseFlowWizardNavigationParams<
-  TStep extends FlowStep = FlowStep,
-  TStepConfig extends FlowStepConfig<TStep> = FlowStepConfig<TStep>,
-> = Readonly<{
-  flowConfig: FlowConfig<TStep, TStepConfig>;
-}>;
-
-export type UseFlowWizardNavigationResult<
-  TStep extends FlowStep = FlowStep,
-  TStepConfig extends FlowStepConfig<TStep> = FlowStepConfig<TStep>,
-> = Readonly<{
-  state: FlowNavigationState<TStep>;
-  actions: FlowNavigationActions<TStep>;
-  currentStepConfig: TStepConfig;
-  isFirstStep: boolean;
-  isLastStep: boolean;
 }>;

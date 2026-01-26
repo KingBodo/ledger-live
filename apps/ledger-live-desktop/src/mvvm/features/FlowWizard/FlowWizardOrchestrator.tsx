@@ -4,9 +4,9 @@ import type {
   FlowStep,
   FlowConfig,
   StepRegistry,
-  FlowWizardContextValue,
   FlowStepConfig,
 } from "@ledgerhq/live-common/flows/wizard/types";
+import type { FlowWizardContextValue } from "./types";
 
 type FlowWizardOrchestratorProps<
   TStep extends FlowStep,

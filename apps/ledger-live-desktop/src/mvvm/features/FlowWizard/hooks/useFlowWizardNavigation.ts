@@ -1,12 +1,11 @@
 import { useCallback, useMemo, useReducer, type Reducer } from "react";
+import type { FlowStep, FlowStepConfig } from "@ledgerhq/live-common/flows/wizard/types";
 import type {
-  FlowStep,
   FlowNavigationActions,
-  FlowStepConfig,
   FlowNavigationState,
   UseFlowWizardNavigationParams,
   UseFlowWizardNavigationResult,
-} from "@ledgerhq/live-common/flows/wizard/types";
+} from "../types";
 import {
   type NavigationAction,
   getStepIndex,
@@ -14,7 +13,7 @@ import {
   createInitialNavigationState,
   canNavigateBack,
   canNavigateForward,
-} from "@ledgerhq/live-common/flows/wizard/helpers";
+} from "../helpers";
 
 export function useFlowWizardNavigation<
   TStep extends FlowStep,
