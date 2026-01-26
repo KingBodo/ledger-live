@@ -14,6 +14,7 @@ import { StackNavigatorProps } from "~/components/RootNavigator/types/helpers";
 import SafeAreaView from "~/components/SafeAreaView";
 import { AccountLike } from "@ledgerhq/types-live";
 import { withDiscreetMode } from "~/context/DiscreetModeContext";
+import { useNewSendFlowFeature } from "LLM/features/Send/hooks/useNewSendFlowFeature";
 
 type Props = StackNavigatorProps<SendFundsNavigatorStackParamList, ScreenName.SendCoin>;
 
@@ -57,6 +58,8 @@ function ReceiveFunds({ navigation, route }: Props) {
     ? enhancedAccounts.filter(account => !isAccountEmpty(account))
     : enhancedAccounts;
 
+  const { isEnabledForFamily, getFamilyFromAccount } = useNewSendFlowFeature();
+
   const handleSelectAccount = useCallback(
     (account: AccountLike) => {
       const balance = getAccountSpendableBalance(account);
@@ -64,6 +67,18 @@ function ReceiveFunds({ navigation, route }: Props) {
       if (typeof minBalance !== "undefined" && !isNaN(minBalance) && balance.lte(minBalance)) {
         setError(new NotEnoughBalance());
       } else {
+        // Determine navigation target based on feature flag and account family
+        let targetScreen = next || ScreenName.ReceiveConnectDevice;
+
+        // If navigating to Send flow, check if new flow is enabled for this account's family
+        if (next === ScreenName.NewSendRecipient || next === ScreenName.SendSelectRecipient) {
+          const accountFamily = getFamilyFromAccount(account, undefined);
+          const shouldUseNewFlow = isEnabledForFamily(accountFamily);
+          targetScreen = shouldUseNewFlow
+            ? ScreenName.NewSendRecipient
+            : ScreenName.SendSelectRecipient;
+        }
+
         // FIXME: Double check if this works because it seems very weird.
         // 1) "next" does not seem to be passed as a param anywhere
         // 2) This component belongs to "SendFundsNavigator", but ReceiveConnectDevice does not.
@@ -71,7 +86,7 @@ function ReceiveFunds({ navigation, route }: Props) {
         // Update: next is never passed as a dynamic param, it is only defined as an initial param
         // Thus, next is always defined and the || condition seems to be kinda stupid.
         // @ts-expect-error this seems impossible to type correctly…
-        navigation.navigate(next || ScreenName.ReceiveConnectDevice, {
+        navigation.navigate(targetScreen, {
           ...route.params,
           account,
           accountId: account.id,
@@ -79,7 +94,7 @@ function ReceiveFunds({ navigation, route }: Props) {
         });
       }
     },
-    [minBalance, navigation, next, route.params],
+    [minBalance, navigation, next, route.params, isEnabledForFamily, getFamilyFromAccount],
   );
 
   return (

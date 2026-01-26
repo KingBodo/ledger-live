@@ -49,7 +49,9 @@ export default function SendFundsNavigator() {
             ),
           }}
           initialParams={{
-            next: !newSendFlow?.enabled ? ScreenName.SendSelectRecipient : ScreenName.NewSendFlow,
+            next: !newSendFlow?.enabled
+              ? ScreenName.SendSelectRecipient
+              : ScreenName.NewSendRecipient,
             category: "SendFunds",
             notEmptyAccounts: true,
             minBalance: 0,
@@ -161,7 +163,7 @@ export default function SendFundsNavigator() {
         />
         {/* ---- New Send flow screens */}
         <Stack.Screen
-          name={ScreenName.NewSendFlow}
+          name={ScreenName.NewSendRecipient}
           component={SendWorkflow}
           options={{
             headerShown: false,
