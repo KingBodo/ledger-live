@@ -1,7 +1,9 @@
+import BigNumber from "bignumber.js";
 import { getMockedCurrency } from "../test/fixtures/currency.fixture";
-import { getMockedTransaction } from "../test/fixtures/api.fixture";
+import { getMockedTransaction, getMockedTransactionDetails } from "../test/fixtures/api.fixture";
+import { PROGRAM_ID } from "../constants";
 import { apiClient } from "./api";
-import { fetchAccountTransactionsFromHeight } from "./utils";
+import { fetchAccountTransactionsFromHeight, parseOperation } from "./utils";
 
 jest.mock("./api");
 
@@ -9,13 +11,18 @@ const mockGetAccountPublicTransactions =
   apiClient.getAccountPublicTransactions as jest.MockedFunction<
     typeof apiClient.getAccountPublicTransactions
   >;
+const mockGetTransactionById = apiClient.getTransactionById as jest.MockedFunction<
+  typeof apiClient.getTransactionById
+>;
 
 describe("network utils", () => {
   const mockCurrency = getMockedCurrency();
+  const mockAddress = "aleo1test";
+  const mockLedgerAccountId = "js:2:aleo:aleo1test:";
 
   beforeEach(() => {
     jest.clearAllMocks();
-    mockGetAccountPublicTransactions.mockResolvedValue({ transactions: [], next_cursor: null });
+    mockGetAccountPublicTransactions.mockResolvedValue({ address: "addr", transactions: [] });
   });
 
   describe("fetchAccountTransactionsFromHeight", () => {
@@ -24,8 +31,8 @@ describe("network utils", () => {
       const tx2 = getMockedTransaction({ transaction_id: "tx2", block_number: 11 });
 
       mockGetAccountPublicTransactions.mockResolvedValueOnce({
+        address: "addr",
         transactions: [tx1, tx2],
-        next_cursor: null,
       });
 
       const res = await fetchAccountTransactionsFromHeight({
@@ -50,12 +57,14 @@ describe("network utils", () => {
 
       mockGetAccountPublicTransactions
         .mockResolvedValueOnce({
+          address: "addr",
           transactions: [tx1, tx2],
-          next_cursor: { block_number: 11 },
+          next_cursor: { block_number: 11, transition_id: "" },
         })
         .mockResolvedValueOnce({
+          address: "addr",
           transactions: [tx3, tx4],
-          next_cursor: { block_number: 13 },
+          next_cursor: { block_number: 13, transition_id: "" },
         });
 
       const res = await fetchAccountTransactionsFromHeight({
@@ -81,8 +90,8 @@ describe("network utils", () => {
       const tx1 = getMockedTransaction({ transaction_id: "tx1", block_number: 10 });
 
       mockGetAccountPublicTransactions.mockResolvedValueOnce({
+        address: "addr",
         transactions: [tx1],
-        next_cursor: null,
       });
 
       const res = await fetchAccountTransactionsFromHeight({
@@ -104,8 +113,8 @@ describe("network utils", () => {
       const txAbove2 = getMockedTransaction({ transaction_id: "above2", block_number: 200 });
 
       mockGetAccountPublicTransactions.mockResolvedValueOnce({
+        address: "addr",
         transactions: [txBelow, txAbove1, txAbove2],
-        next_cursor: null,
       });
 
       const res = await fetchAccountTransactionsFromHeight({
@@ -130,8 +139,9 @@ describe("network utils", () => {
       const txBelow = getMockedTransaction({ transaction_id: "below", block_number: 90 });
 
       mockGetAccountPublicTransactions.mockResolvedValueOnce({
+        address: "addr",
         transactions: [txAbove1, txAbove2, txBelow],
-        next_cursor: { block_number: 90 },
+        next_cursor: { block_number: 90, transition_id: "" },
       });
 
       const res = await fetchAccountTransactionsFromHeight({
@@ -158,8 +168,9 @@ describe("network utils", () => {
       );
 
       mockGetAccountPublicTransactions.mockResolvedValueOnce({
+        address: "addr",
         transactions: [...txsAbove, txBelow],
-        next_cursor: { block_number: 50 },
+        next_cursor: { block_number: 50, transition_id: "" },
       });
 
       const res = await fetchAccountTransactionsFromHeight({
@@ -181,12 +192,13 @@ describe("network utils", () => {
 
       mockGetAccountPublicTransactions
         .mockResolvedValueOnce({
+          address: "addr",
           transactions: [txA],
-          next_cursor: { block_number: 20 },
+          next_cursor: { block_number: 20, transition_id: "" },
         })
         .mockResolvedValueOnce({
+          address: "addr",
           transactions: [txB],
-          next_cursor: null,
         });
 
       const res = await fetchAccountTransactionsFromHeight({
@@ -212,8 +224,9 @@ describe("network utils", () => {
       const txBelow = getMockedTransaction({ transaction_id: "below", block_number: 95 });
 
       mockGetAccountPublicTransactions.mockResolvedValueOnce({
+        address: "addr",
         transactions: [txAbove1, txAbove2, txBelow],
-        next_cursor: { block_number: 95 },
+        next_cursor: { block_number: 95, transition_id: "" },
       });
 
       const res = await fetchAccountTransactionsFromHeight({
@@ -239,8 +252,8 @@ describe("network utils", () => {
       );
 
       mockGetAccountPublicTransactions.mockResolvedValueOnce({
+        address: "addr",
         transactions: txs,
-        next_cursor: null,
       });
 
       const res = await fetchAccountTransactionsFromHeight({
@@ -264,12 +277,13 @@ describe("network utils", () => {
 
       mockGetAccountPublicTransactions
         .mockResolvedValueOnce({
+          address: "addr",
           transactions: [tx1, tx2],
-          next_cursor: { block_number: tx2.block_number },
+          next_cursor: { block_number: tx2.block_number, transition_id: "" },
         })
         .mockResolvedValueOnce({
+          address: "addr",
           transactions: [tx3, tx4],
-          next_cursor: null,
         });
 
       const res = await fetchAccountTransactionsFromHeight({
@@ -292,8 +306,8 @@ describe("network utils", () => {
 
     it("returns empty array and null cursor when no transactions are found", async () => {
       mockGetAccountPublicTransactions.mockResolvedValueOnce({
+        address: "addr",
         transactions: [],
-        next_cursor: null,
       });
 
       const res = await fetchAccountTransactionsFromHeight({
@@ -313,8 +327,8 @@ describe("network utils", () => {
       const tx = getMockedTransaction({ transaction_id: "tx1", block_number: 500 });
 
       mockGetAccountPublicTransactions.mockResolvedValueOnce({
+        address: "addr",
         transactions: [tx],
-        next_cursor: null,
       });
 
       await fetchAccountTransactionsFromHeight({
@@ -339,8 +353,8 @@ describe("network utils", () => {
       const tx2 = getMockedTransaction({ transaction_id: "tx2", block_number: 20 });
 
       mockGetAccountPublicTransactions.mockResolvedValueOnce({
+        address: "addr",
         transactions: [tx1, tx2],
-        next_cursor: null,
       });
 
       const res = await fetchAccountTransactionsFromHeight({
@@ -354,6 +368,193 @@ describe("network utils", () => {
 
       expect(res.transactions).toEqual([]);
       expect(res.nextCursor).toBeNull();
+    });
+  });
+
+  describe("parseOperation", () => {
+    it("should parse incoming credits transaction", async () => {
+      const mockTx = getMockedTransaction({
+        transaction_id: "at1incoming",
+        sender_address: "aleo1sender",
+        recipient_address: mockAddress,
+        amount: 1000000,
+        block_number: 1000,
+        block_timestamp: "1704067200",
+      });
+
+      const mockTxDetails = getMockedTransactionDetails({
+        id: mockTx.transaction_id,
+        block_height: mockTx.block_number,
+        block_timestamp: mockTx.block_timestamp,
+      });
+
+      mockGetTransactionById.mockResolvedValue(mockTxDetails);
+
+      const result = await parseOperation({
+        currency: mockCurrency,
+        rawTx: mockTx,
+        address: mockAddress,
+        ledgerAccountId: mockLedgerAccountId,
+      });
+
+      expect(result).toMatchObject({
+        type: "IN",
+        senders: [mockTx.sender_address],
+        recipients: [mockTx.recipient_address],
+        value: new BigNumber(mockTx.amount),
+        hasFailed: false,
+        blockHeight: mockTx.block_number,
+        date: new Date(Number(mockTx.block_timestamp) * 1000),
+        extra: {
+          functionId: mockTx.function_id,
+        },
+      });
+    });
+
+    it("should parse outgoing credits transaction", async () => {
+      const mockTx = getMockedTransaction({
+        transaction_id: "at1outgoing",
+        sender_address: mockAddress,
+        recipient_address: "aleo1recipient",
+        amount: 500000,
+        block_number: 2000,
+        block_timestamp: "1704153600",
+      });
+
+      const mockTxDetails = getMockedTransactionDetails({
+        id: mockTx.transaction_id,
+        block_height: mockTx.block_number,
+        block_timestamp: mockTx.block_timestamp,
+      });
+
+      mockGetTransactionById.mockResolvedValue(mockTxDetails);
+
+      const result = await parseOperation({
+        currency: mockCurrency,
+        rawTx: mockTx,
+        address: mockAddress,
+        ledgerAccountId: mockLedgerAccountId,
+      });
+
+      expect(result).toMatchObject({
+        type: "OUT",
+        senders: [mockTx.sender_address],
+        recipients: [mockTx.recipient_address],
+        value: new BigNumber(mockTx.amount),
+        hasFailed: false,
+        blockHeight: mockTx.block_number,
+      });
+    });
+
+    it("should handle non-credits transactions with type NONE", async () => {
+      const mockTx = getMockedTransaction({
+        transaction_id: "at1other",
+        sender_address: mockAddress,
+        recipient_address: "aleo1recipient",
+        amount: 0,
+        program_id: "custom_program.aleo",
+        function_id: "custom_function",
+        block_number: 3000,
+        block_timestamp: "1704240000",
+      });
+
+      const result = await parseOperation({
+        currency: mockCurrency,
+        rawTx: mockTx,
+        address: mockAddress,
+        ledgerAccountId: mockLedgerAccountId,
+      });
+
+      expect(mockGetTransactionById).not.toHaveBeenCalled();
+      expect(result).toMatchObject({
+        type: "NONE",
+        fee: new BigNumber(0),
+        blockHash: null,
+      });
+    });
+
+    it("should parse failed transaction correctly", async () => {
+      const mockTx = getMockedTransaction({
+        transaction_id: "at1failed",
+        sender_address: mockAddress,
+        recipient_address: "aleo1recipient",
+        amount: 100000,
+        transaction_status: "Rejected",
+        block_number: 4000,
+        block_timestamp: "1704326400",
+      });
+
+      const mockTxDetails = getMockedTransactionDetails({
+        id: mockTx.transaction_id,
+        status: "rejected",
+        block_height: mockTx.block_number,
+        block_timestamp: mockTx.block_timestamp,
+      });
+
+      mockGetTransactionById.mockResolvedValue(mockTxDetails);
+
+      const result = await parseOperation({
+        currency: mockCurrency,
+        rawTx: mockTx,
+        address: mockAddress,
+        ledgerAccountId: mockLedgerAccountId,
+      });
+
+      expect(result).toMatchObject({
+        hasFailed: true,
+        type: "OUT",
+      });
+    });
+
+    it("should extract fee and block hash from transaction details", async () => {
+      const mockTx = getMockedTransaction({
+        transaction_id: "at1withfee",
+        sender_address: mockAddress,
+        recipient_address: "aleo1recipient",
+        amount: 1000000,
+        block_number: 5000,
+        block_timestamp: "1704412800",
+      });
+
+      const mockTxDetails = getMockedTransactionDetails({
+        id: mockTx.transaction_id,
+        block_height: mockTx.block_number,
+        block_timestamp: mockTx.block_timestamp,
+        fee_value: 5000,
+        fee: {
+          transition: {
+            id: "fee1",
+            scm: "scm1",
+            tcm: "tcm1",
+            tpk: "tpk1",
+            program: PROGRAM_ID.CREDITS,
+            function: "fee_public",
+            inputs: [
+              {
+                type: "public",
+                id: "input1",
+                value: "5000u64",
+              },
+            ],
+            outputs: [],
+          },
+        },
+      });
+
+      mockGetTransactionById.mockResolvedValue(mockTxDetails);
+
+      const result = await parseOperation({
+        currency: mockCurrency,
+        rawTx: mockTx,
+        address: mockAddress,
+        ledgerAccountId: mockLedgerAccountId,
+      });
+
+      expect(mockGetTransactionById).toHaveBeenCalledWith(mockCurrency, mockTx.transaction_id);
+      expect(result).toMatchObject({
+        fee: new BigNumber(5000),
+        blockHash: mockTxDetails.block_hash,
+      });
     });
   });
 });
