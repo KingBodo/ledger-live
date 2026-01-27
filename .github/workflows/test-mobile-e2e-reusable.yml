@@ -792,7 +792,7 @@ jobs:
       - name: Get summary
         id: summary
         if: ${{ !cancelled() }}
-        uses: LedgerHQ/ledger-live/tools/actions/composites/get-allure-summary@develop
+        uses: LedgerHQ/ledger-live/tools/actions/composites/get-allure-summary@QAA-902-llm-add-device-version-option-on-e-2-e-mobile-ci
         with:
           allure-results-path: ios-test-artifacts
           platform: iOS
@@ -843,7 +843,7 @@ jobs:
       - name: Get summary
         id: summary
         if: ${{ !cancelled() }}
-        uses: LedgerHQ/ledger-live/tools/actions/composites/get-allure-summary@develop
+        uses: LedgerHQ/ledger-live/tools/actions/composites/get-allure-summary@QAA-902-llm-add-device-version-option-on-e-2-e-mobile-ci
         with:
           allure-results-path: android-test-artifacts
           platform: android

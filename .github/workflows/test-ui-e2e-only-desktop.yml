@@ -283,7 +283,7 @@ jobs:
       - name: Get summary
         if: ${{ !cancelled() && (inputs.slack_notif || github.event_name == 'schedule' )}}
         id: summary
-        uses: LedgerHQ/ledger-live/tools/actions/composites/get-allure-summary@develop
+        uses: LedgerHQ/ledger-live/tools/actions/composites/get-allure-summary@QAA-902-llm-add-device-version-option-on-e-2-e-mobile-ci
         with:
           allure-results-path: ${{ env.ALLURE_RESULTS }}
           platform: linux

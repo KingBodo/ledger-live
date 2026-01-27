@@ -42,7 +42,7 @@ runs:
         fi
       shell: bash
     - name: Generate single file Allure report
-      run: allure generate ${{ inputs.allure-results-path }} --single-file --clean
+      run: allure generate ${{ inputs.allure-results-path }} --name "Mobile E2E Tests Report" --single-file --clean
       shell: bash
     - name: Upload Allure single file report
       uses: actions/upload-artifact@v4

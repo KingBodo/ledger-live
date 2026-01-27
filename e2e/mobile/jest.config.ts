@@ -27,6 +27,7 @@ import {
   getDeviceFirmwareVersion,
   getSpeculosModel,
 } from "@ledgerhq/live-common/e2e/speculosAppVersion";
+import { getDeviceOS, getDeviceVersion } from "./utils/deviceInfo";
 
 const jestAllure2ReporterOptions: ReporterOptions = {
   extends: "detox-allure2-adapter/preset-detox",
@@ -50,6 +51,8 @@ const jestAllure2ReporterOptions: ReporterOptions = {
     "version.jest": await $.manifest("jest", ["version"]),
     "package.name": await $.manifest(m => m.name),
     "package.version": await $.manifest(["version"]),
+    "device.os": getDeviceOS(),
+    "device.os.version": getDeviceVersion(),
   }),
 };
 
