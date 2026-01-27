@@ -248,28 +248,135 @@ it("should handle API error", async () => {
 
 ---
 
-## Fixtures & Factories
+## Feature Flags
+
+**⚠️ NEVER mock feature flags** — Use `overriddenFeatureFlags` in settings instead.
+
+Feature flags are managed through the Redux store. Override them via `initialState.settings.overriddenFeatureFlags`:
 
 ```typescript
-// __fixtures__/accounts.ts or __integrations__/__fixtures__/
-export const createMockAccount = (overrides = {}) => ({
-  id: `account-${Date.now()}`,
-  name: "Test Account",
-  currency: createMockCurrency(),
-  balance: BigInt(0),
+// ✅ GOOD — Override via store settings
+render(<MyComponent />, {
+  initialState: {
+    settings: {
+      overriddenFeatureFlags: {
+        myFeatureFlag: {
+          enabled: true,
+          params: { someParam: "value" },
+        },
+      },
+    },
+  },
+});
+
+// ✅ GOOD — For hooks
+renderHook(() => useMyHook(), {
+  initialState: {
+    settings: {
+      overriddenFeatureFlags: {
+        stakePrograms: mockStakeProgramsFeature,
+      },
+    },
+  },
+});
+
+// ❌ BAD — Don't mock useFeature or feature flag modules
+jest.mock("@ledgerhq/live-common/featureFlags");
+```
+
+---
+
+## Shared Test Data
+
+**⚠️ ALWAYS check for existing mocks before creating new ones.**
+
+### Existing Shared Resources (Desktop)
+
+| Location | Purpose |
+| --- | --- |
+| `@ledgerhq/coin-framework/mocks/account` | `genAccount()`, `genTokenAccount()` factories |
+| `@ledgerhq/live-common/currencies` | `getCryptoCurrencyById()`, `getTokenById()` |
+| `tests/handlers/` | MSW handlers (market, assets, countervalues, cryptoIcons) |
+| `tests/handlers/fixtures/` | JSON fixtures for API responses |
+| `tests/fixtures/wallet-api.ts` | `mockedAccountList`, `expectedCurrencyList` |
+| `tests/mocks/countervalues.mock.ts` | `initialCountervaluesMock` |
+| `tests/mocks/` | Mock components and assets |
+
+### Reusing Accounts & Currencies
+
+```typescript
+// ✅ GOOD — Use existing factories
+import { genAccount } from "@ledgerhq/coin-framework/mocks/account";
+import { getCryptoCurrencyById } from "@ledgerhq/live-common/currencies/index";
+
+const mockAccount = genAccount("my_test_account");
+const bitcoin = getCryptoCurrencyById("bitcoin");
+
+// ✅ GOOD — Extend with overrides only when needed
+export const createMockAccount = (overrides?: Partial<Account>): Account => ({
+  ...genAccount("mock_account"),
+  id: "mock_account_id",
+  currency: getCryptoCurrencyById("bitcoin"),
   ...overrides,
 });
 
-export const createMockCurrency = (overrides = {}) => ({
+// ❌ BAD — Don't recreate currency/account data from scratch
+const bitcoin = {
   id: "bitcoin",
   name: "Bitcoin",
   ticker: "BTC",
-  type: "CryptoCurrency",
-  ...overrides,
-});
+  // ... duplicating what getCryptoCurrencyById already provides
+};
+```
 
-// Usage
-const account = createMockAccount({ id: "eth_1", name: "My ETH" });
+### Reusing API Handlers
+
+```typescript
+// ✅ GOOD — Import from shared handlers
+import handlers from "tests/handlers";
+import { server } from "tests/server";
+
+// handlers already includes: market, assets, countervalues, cryptoIcons, fearAndGreed
+
+beforeAll(() => server.listen());
+afterEach(() => server.resetHandlers());
+afterAll(() => server.close());
+
+// Override only when needed for specific test cases
+server.use(
+  http.get("/api/custom", () => HttpResponse.json({ custom: "data" }))
+);
+```
+
+### Before Creating New Mocks
+
+1. **Search existing mocks first:**
+
+```bash
+# Check for existing account factories
+rg "genAccount|createMockAccount|mockAccount" libs/ tests/ src/
+
+# Check for existing currency data
+rg "getCryptoCurrencyById|mockCurrency" tests/ src/
+
+# Check for existing API handlers
+ls tests/handlers/
+```
+
+2. **Add to shared location if reusable:**
+
+```typescript
+// tests/handlers/myDomain.ts — For new reusable handlers
+import { http, HttpResponse } from "msw";
+import myFixture from "./fixtures/myDomain/data.json";
+
+export default [
+  http.get("/api/my-endpoint", () => HttpResponse.json(myFixture)),
+];
+
+// Then register in tests/handlers/index.ts
+import MyDomainHandlers from "./myDomain";
+export default [...MyDomainHandlers, ...otherHandlers];
 ```
 
 ---
@@ -291,6 +398,10 @@ const account = createMockAccount({ id: "eth_1", name: "My ETH" });
 
 ## Don'ts
 
+- ❌ Don't mock feature flags — Use `overriddenFeatureFlags` in settings
+- ❌ Don't recreate accounts — Use `genAccount()` from `@ledgerhq/coin-framework/mocks/account`
+- ❌ Don't recreate currencies — Use `getCryptoCurrencyById()` from `@ledgerhq/live-common/currencies`
+- ❌ Don't duplicate API handlers — Check `tests/handlers/` first
 - ❌ Don't mock child components (test integration)
 - ❌ Don't test implementation details
 - ❌ Don't use hardcoded unrealistic values
