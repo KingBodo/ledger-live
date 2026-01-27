@@ -26,6 +26,34 @@ export type BalanceHistoryDataCache = {
   balances: number[];
 };
 
+/**
+ * Compressed balance entry: either a number (delta) or an RLE tuple [value, count]
+ * RLE tuples compress sequences of 3+ identical values
+ */
+export type CompressedBalanceEntry = number | [number, number];
+
+/**
+ * Compressed version of BalanceHistoryDataCache
+ * Uses delta encoding + RLE: first value is absolute, rest are deltas (possibly RLE-compressed)
+ * This format is used in *Raw types for storage optimization
+ */
+export type CompressedBalanceHistoryDataCache = {
+  latestDate: number | null | undefined;
+  // First value is absolute, subsequent values are deltas (differences)
+  // RLE tuples [value, count] compress sequences of 3+ identical values
+  // Empty array if no data
+  balances: CompressedBalanceEntry[];
+};
+
+/**
+ * Compressed version of BalanceHistoryCache
+ * Used in *Raw types for storage optimization
+ */
+export type CompressedBalanceHistoryCache = Record<
+  GranularityId,
+  CompressedBalanceHistoryDataCache
+>;
+
 /** A token belongs to an Account and share the parent account address */
 export type TokenAccount = {
   type: "TokenAccount";
@@ -166,7 +194,8 @@ export type TokenAccountRaw = {
   pendingOperations: OperationRaw[];
   balance: string;
   spendableBalance?: string;
-  balanceHistoryCache?: BalanceHistoryCache;
+  // Compressed format for storage optimization (backward compatible: accepts both formats)
+  balanceHistoryCache?: CompressedBalanceHistoryCache | BalanceHistoryCache;
   swapHistory?: SwapOperationRaw[];
 };
 
@@ -195,7 +224,8 @@ export type AccountRaw = {
   pendingOperations: OperationRaw[];
   lastSyncDate: string;
   subAccounts?: TokenAccountRaw[];
-  balanceHistoryCache?: BalanceHistoryCache;
+  // Compressed format for storage optimization (backward compatible: accepts both formats)
+  balanceHistoryCache?: CompressedBalanceHistoryCache | BalanceHistoryCache;
   swapHistory?: SwapOperationRaw[];
   syncHash?: string | undefined;
   nfts?: ProtoNFTRaw[];
