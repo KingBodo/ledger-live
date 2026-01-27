@@ -1,4 +1,4 @@
-import React, { useContext, useCallback, useEffect, useState } from "react";
+import React, { useContext, useCallback, useEffect, useState, useRef } from "react";
 import { context, State } from "./Provider";
 import { SideDrawer } from "~/renderer/components/SideDrawer";
 import styled from "styled-components";
@@ -68,6 +68,26 @@ const Drawer = () => {
     }
     setDrawer();
   }, [setDrawer, state?.props?.onRequestClose, track]);
+
+  const refsMapRef = useRef<Map<string, React.RefObject<HTMLDivElement>>>(new Map());
+
+  useEffect(() => {
+    const refsMap = refsMapRef.current;
+    const currentIds = new Set(queue.map(({ id }) => id));
+    // Remove refs for items that no longer exist
+    for (const [id] of refsMap) {
+      if (!currentIds.has(id)) {
+        refsMap.delete(id);
+      }
+    }
+    // Add refs for new items
+    queue.forEach(({ id }) => {
+      if (!refsMap.has(id)) {
+        refsMap.set(id, React.createRef<HTMLDivElement>());
+      }
+    });
+  }, [queue]);
+
   return (
     <SideDrawer
       isOpen={!!state.open}
@@ -78,33 +98,43 @@ const Drawer = () => {
     >
       <>
         <TransitionGroup>
-          {queue.map(({ Component, props, id }, index) => (
-            <Transition
-              timeout={{
-                appear: DURATION,
-                enter: DURATION,
-                exit: DURATION * 2,
-              }}
-              key={id}
-            >
-              {s => (
-                <Bar
-                  state={s}
-                  index={index}
-                  withPaddingTop={
-                    state.options.withPaddingTop === undefined ? true : state.options.withPaddingTop
-                  }
+          {queue
+            .map(({ Component, props, id }, index) => {
+              const nodeRef = refsMapRef.current.get(id);
+              if (!nodeRef) return null;
+              return (
+                <Transition
+                  timeout={{
+                    appear: DURATION,
+                    enter: DURATION,
+                    exit: DURATION * 2,
+                  }}
+                  key={id}
+                  nodeRef={nodeRef}
                 >
-                  {Component && (
-                    <Component
-                      onClose={state.options.onRequestClose || onRequestClose}
-                      {...props}
-                    />
+                  {s => (
+                    <Bar
+                      ref={nodeRef}
+                      state={s}
+                      index={index}
+                      withPaddingTop={
+                        state.options.withPaddingTop === undefined
+                          ? true
+                          : state.options.withPaddingTop
+                      }
+                    >
+                      {Component && (
+                        <Component
+                          onClose={state.options.onRequestClose || onRequestClose}
+                          {...props}
+                        />
+                      )}
+                    </Bar>
                   )}
-                </Bar>
-              )}
-            </Transition>
-          ))}
+                </Transition>
+              );
+            })
+            .filter((item): item is React.ReactElement => item !== null)}
         </TransitionGroup>
       </>
     </SideDrawer>
