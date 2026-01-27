@@ -1,6 +1,10 @@
 import { useMemo } from "react";
-import type { AddressSearchResult } from "../types";
 import { InvalidAddress, InvalidAddressBecauseDestinationIsAlsoSource } from "@ledgerhq/errors";
+import type {
+  AddressSearchResult,
+  AddressValidationError,
+  RecipientSearchStateResult,
+} from "../types";
 
 type UseRecipientSearchStateProps = {
   searchValue: string;
@@ -14,7 +18,7 @@ export function useRecipientSearchState({
   result,
   isLoading,
   recipientSupportsDomain,
-}: UseRecipientSearchStateProps) {
+}: UseRecipientSearchStateProps): RecipientSearchStateResult {
   const hasSearchValue = searchValue.length > 0;
   const showSearchResults = hasSearchValue && !isLoading;
   const isSanctioned = result.status === "sanctioned";
@@ -67,7 +71,7 @@ export function useRecipientSearchState({
     !hasAnyMatches &&
     (!!result.error || isBridgeInvalidAddress);
 
-  const addressValidationErrorType = useMemo(() => {
+  const addressValidationErrorType = useMemo((): AddressValidationError => {
     if (result.error) return result.error;
     if (isBridgeInvalidAddress) {
       if (searchValue.includes(".")) {

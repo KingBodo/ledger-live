@@ -2192,7 +2192,7 @@
       },
       "protectConnectionInformationModal": {
         "title": "Ledger Nano X connection",
-        "description": "Make sure your Ledger is close to your phone and try again. <LinkBluethooth>Bluetooth® connection issues\u2028\n</LinkBluethooth>.\nIf Bluetooth® is working, you might need to update Ledger’s OS. Try updating the OS, or contact Ledger Support for assistance. ",
+        "description": "Make sure your Ledger is close to your phone and try again. <LinkBluethooth>Bluetooth® connection issues \n</LinkBluethooth>.\nIf Bluetooth® is working, you might need to update Ledger’s OS. Try updating the OS, or contact Ledger Support for assistance. ",
         "learnHowToUpdate": "Learn how to update"
       }
     },
@@ -2975,6 +2975,12 @@
       "alreadyUsed": "Already used · {{date}}",
       "recentSendWillAppear": "Your recent send will appear here",
       "remove": "Remove",
+      "pasteFromClipboard": "Paste from clipboard",
+      "paste": "Paste",
+      "to": "To:",
+      "enterAddressOrENS": "Enter address or ENS",
+      "addressNotFoundDescription": "We couldn't find this address. Please check and try again.",
+      "recentSendsWillAppear": "Recent sends will appear here",
       "enterTag": "Enter {{tag}}",
       "firstInteraction": {
         "title": "You’re sending to a new address",
@@ -2988,7 +2994,11 @@
       "errors": {
         "incorrectFormat": "Incorrect address format",
         "incompatibleAsset": "Address isn’t compatible with the asset selected",
-        "walletNotExist": "Wallet doesn’t exist"
+        "walletNotExist": "Wallet doesn’t exist",
+        "sanctionedAddress": "Flagged address",
+        "sanctionedAddressDescription": "This address has been flagged and Ledger doesn't allow sending to it",
+        "senderError": "Sender error",
+        "recipientError": "Recipient error"
       },
       "skipMemo": {
         "title": "Skip adding {{tag}}?",
@@ -3008,7 +3018,9 @@
       "coinControlCustom": "Custom coin selection",
       "aboveMaximum": "Above maximum balance",
       "transactionSigned": "Transaction signed",
-      "processingTransaction": "Your transaction is being processed"
+      "processingTransaction": "Your transaction is being processed",
+      "recentAddress": "Recent address: {{address}}",
+      "longPressToRemove": "Long press to remove"
     },
     "receive": "Receive",
     "buy": "Buy",
@@ -3094,7 +3106,6 @@
     },
     "availableBalance": "Available balance",
     "availableBalanceTooltip": "Funds you can use right now.",
-
     "claimableRewards": "Claimable rewards",
     "totalSupplied": "Amount deposited",
     "tronFrozen": "Frozen",
@@ -8135,7 +8146,7 @@
       "title": "No accounts found",
       "subTitle": "Looks like you haven’t added an account yet. Get started now.",
       "cta": "Add an account",
-      "link": "Need help? Learn how to add an account to Ledger\u00a0Wallet."
+      "link": "Need help? Learn how to add an account to Ledger Wallet."
     }
   },
   "lnsUpsell": {

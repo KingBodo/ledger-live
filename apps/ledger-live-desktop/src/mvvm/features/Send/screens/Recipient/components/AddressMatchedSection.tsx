@@ -2,10 +2,10 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 import { Banner, Subheader, SubheaderRow, SubheaderTitle } from "@ledgerhq/lumen-ui-react";
 import { formatAddress } from "LLD/features/ModularDialog/components/Address/formatAddress";
+import { formatRelativeDate } from "@ledgerhq/live-common/flows/send/recipient/utils/dateFormatter";
+import type { AddressSearchResult } from "@ledgerhq/live-common/flows/send/types";
 import { AddressListItem } from "./AddressListItem";
 import { AccountRowWithBalance } from "./AccountRowWithBalance";
-import { formatRelativeDate } from "../utils/dateFormatter";
-import type { AddressSearchResult } from "../types";
 
 type AddressMatchedSectionProps = Readonly<{
   searchResult: AddressSearchResult;

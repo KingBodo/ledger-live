@@ -15,9 +15,8 @@ import type { CryptoCurrency, TokenCurrency } from "@ledgerhq/types-cryptoassets
 import type { DomainServiceStatus } from "@ledgerhq/domain-service/hooks/types";
 import { accountsSelector } from "~/renderer/reducers/accounts";
 import { useMaybeAccountName, useBatchMaybeAccountName } from "~/renderer/reducers/wallet";
-import { useBridgeRecipientValidation } from "./useBridgeRecipientValidation";
-import { useFormattedAccountBalance } from "./useFormattedAccountBalance";
-import { normalizeLastUsedTimestamp } from "../utils/dateFormatter";
+import { useBridgeRecipientValidation } from "@ledgerhq/live-common/flows/send/recipient/hooks/useBridgeRecipientValidation";
+import { normalizeLastUsedTimestamp } from "@ledgerhq/live-common/flows/send/recipient/utils/dateFormatter";
 import type {
   AddressSearchResult,
   AddressValidationStatus,
@@ -25,7 +24,8 @@ import type {
   MatchedAccount,
   BridgeValidationErrors,
   RecentAddress,
-} from "../types";
+} from "@ledgerhq/live-common/flows/send/types";
+import { useFormattedAccountBalance } from "./useFormattedAccountBalance";
 
 function isDomainLoading(domain: DomainServiceStatus): boolean {
   return domain.status === "loading" || domain.status === "queued";

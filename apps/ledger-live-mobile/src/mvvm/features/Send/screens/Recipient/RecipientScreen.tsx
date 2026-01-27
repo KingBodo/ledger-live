@@ -1,55 +1,26 @@
 import React from "react";
-import { Text, View, TouchableOpacity, StyleSheet } from "react-native";
-import { useSendFlowNavigation } from "../../hooks/useSendFlowNavigation";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { useStyleSheet } from "@ledgerhq/lumen-ui-rnative/styles";
 import { SendHeader } from "../../components/SendHeader";
+import { RecipientScreenView } from "./RecipientScreenView";
+import { useRecipientScreenViewModel } from "./hooks/useRecipientScreenViewModel";
 
 export function RecipientScreen() {
-  const { navigation } = useSendFlowNavigation();
-
-  const handleNextStep = () => {
-    navigation.goToNextStep();
-  };
+  const viewModel = useRecipientScreenViewModel();
+  const styles = useStyleSheet(
+    theme => ({
+      container: {
+        flex: 1,
+        backgroundColor: theme.colors.bg.main,
+      },
+    }),
+    [],
+  );
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container} edges={["bottom"]}>
       <SendHeader />
-      <View style={styles.content}>
-        {/* eslint-disable-next-line i18next/no-literal-string */}
-        <Text style={styles.title}>Recipient Screen</Text>
-        <TouchableOpacity style={styles.button} onPress={handleNextStep}>
-          {/* eslint-disable-next-line i18next/no-literal-string */}
-          <Text style={styles.buttonText}>Next Step</Text>
-        </TouchableOpacity>
-      </View>
+      <RecipientScreenView {...viewModel} />
     </SafeAreaView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  content: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    padding: 20,
-  },
-  title: {
-    fontSize: 24,
-    marginBottom: 20,
-    color: "white",
-  },
-  button: {
-    backgroundColor: "#007AFF",
-    paddingHorizontal: 20,
-    paddingVertical: 10,
-    borderRadius: 8,
-  },
-  buttonText: {
-    color: "white",
-    fontSize: 16,
-    fontWeight: "bold",
-  },
-});

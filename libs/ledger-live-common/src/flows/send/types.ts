@@ -125,3 +125,17 @@ export type SendFlowContextValue<TStepConfig extends BaseSendStepConfig = BaseSe
       direction: NavigationDirection;
       currentStepConfig: TStepConfig;
     }>;
+
+// Re-export recipient types for convenience
+export type {
+  RecentAddress,
+  AddressValidationStatus,
+  AddressValidationError,
+  MatchedAccount,
+  BridgeValidationErrors,
+  BridgeValidationWarnings,
+  AddressSearchResult,
+  BridgeRecipientValidationResult,
+  RecipientSearchStateResult,
+  AddressListItemProps,
+} from "./recipient/types";

@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
 import type { Account, AccountLike } from "@ledgerhq/types-live";
 import { FLOW_STATUS, type FlowStatus } from "@ledgerhq/live-common/flows/wizard/types";
-import { useSendFlowAccount } from "@ledgerhq/live-common/flows/send/hooks/useSendFlowAccount";
+import { useSendFlowAccount } from "@ledgerhq/live-common/flows/send/useSendFlowAccount";
 import { useSendFlowTransaction } from "./useSendFlowTransaction";
 import { useSendFlowOperation } from "./useSendFlowOperation";
 import { getSendUiConfig } from "@ledgerhq/live-common/flows/send/uiConfig";

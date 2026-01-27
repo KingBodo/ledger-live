@@ -8,7 +8,7 @@ import {
   getMainAccount,
   getAccountCurrency,
 } from "@ledgerhq/live-common/account/index";
-import { useBridgeRecipientValidation } from "../useBridgeRecipientValidation";
+import { useBridgeRecipientValidation } from "@ledgerhq/live-common/flows/send/recipient/hooks/useBridgeRecipientValidation";
 import { useFormattedAccountBalance } from "../useFormattedAccountBalance";
 import { useMaybeAccountName, useBatchMaybeAccountName } from "~/renderer/reducers/wallet";
 import { sendFeatures } from "@ledgerhq/live-common/bridge/descriptor";

@@ -21,7 +21,7 @@ export function normalizeLastUsedTimestamp(lastUsed: number | undefined): number
 }
 
 /**
- * Formats a date
+ * Formats a date relative to now (e.g., "5 min ago", "2 days ago", "12 Jan")
  */
 export function formatRelativeDate(date: Date): string {
   const now = new Date();
@@ -63,4 +63,18 @@ export function formatRelativeDate(date: Date): string {
 
   const yearShort = String(dateYear).slice(-2);
   return `${day} ${month} ${yearShort}`;
+}
+
+/**
+ * Formats an address for display, truncating the middle
+ */
+export function formatAddress(
+  address: string,
+  options: { prefixLength?: number; suffixLength?: number } = {},
+): string {
+  const { prefixLength = 6, suffixLength = 4 } = options;
+  if (address.length <= prefixLength + suffixLength + 3) {
+    return address;
+  }
+  return `${address.slice(0, prefixLength)}...${address.slice(-suffixLength)}`;
 }

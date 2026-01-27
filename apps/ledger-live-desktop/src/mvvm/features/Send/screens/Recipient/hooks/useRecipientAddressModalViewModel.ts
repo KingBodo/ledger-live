@@ -13,10 +13,10 @@ import type {
 } from "@ledgerhq/types-live";
 import type { CryptoCurrency, TokenCurrency } from "@ledgerhq/types-cryptoassets";
 import { accountsSelector } from "~/renderer/reducers/accounts";
-import type { RecentAddress } from "../types";
+import { useRecipientSearchState } from "@ledgerhq/live-common/flows/send/recipient/hooks/useRecipientSearchState";
+import { normalizeLastUsedTimestamp } from "@ledgerhq/live-common/flows/send/recipient/utils/dateFormatter";
+import type { RecentAddress } from "@ledgerhq/live-common/flows/send/types";
 import { useAddressValidation } from "./useAddressValidation";
-import { useRecipientSearchState } from "./useRecipientSearchState";
-import { normalizeLastUsedTimestamp } from "../utils/dateFormatter";
 import { useSendFlowData } from "../../../context/SendFlowContext";
 
 type UseRecipientAddressModalViewModelProps = Readonly<{
