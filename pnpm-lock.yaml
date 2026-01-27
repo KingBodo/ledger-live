@@ -5208,8 +5208,8 @@ importers:
   libs/coin-modules/zcash-shielded:
     dependencies:
       cipherscan:
-        specifier: github:LedgerHQ/cipherscan#LIVE-24171_fix_load_zcash_wasm_module
-        version: https://codeload.github.com/LedgerHQ/cipherscan/tar.gz/578d305a0de6e6b83c1e63b0b975e6bca7db725a
+        specifier: github:LedgerHQ/cipherscan
+        version: https://codeload.github.com/LedgerHQ/cipherscan/tar.gz/2131ced0fdf4288a1e97e5bb4aa4270e38041145
     devDependencies:
       '@swc/core':
         specifier: 'catalog:'
@@ -23266,8 +23266,8 @@ packages:
   cipher-base@1.0.4:
     resolution: {integrity: sha512-Kkht5ye6ZGmwv40uUDZztayT2ThLQGfnj/T71N/XzeZeo3nf8foyW7zGTsPYkEya3m5f3cAypH+qe7YOrM1U2Q==}
 
-  cipherscan@https://codeload.github.com/LedgerHQ/cipherscan/tar.gz/578d305a0de6e6b83c1e63b0b975e6bca7db725a:
-    resolution: {tarball: https://codeload.github.com/LedgerHQ/cipherscan/tar.gz/578d305a0de6e6b83c1e63b0b975e6bca7db725a}
+  cipherscan@https://codeload.github.com/LedgerHQ/cipherscan/tar.gz/2131ced0fdf4288a1e97e5bb4aa4270e38041145:
+    resolution: {tarball: https://codeload.github.com/LedgerHQ/cipherscan/tar.gz/2131ced0fdf4288a1e97e5bb4aa4270e38041145}
     version: 1.0.0
 
   citty@0.1.6:
@@ -30859,9 +30859,6 @@ packages:
 
   pg-protocol@1.11.0:
     resolution: {integrity: sha512-pfsxk2M9M3BuGgDOfuy37VNRRX3jmKgMjcvAcWqNDpZSf4cUmv8HSOl5ViRQFsfARFn0KuUQTgLxVMbNq5NW3g==}
-
-  pg-protocol@1.6.1:
-    resolution: {integrity: sha512-jPIlvgoD63hrEuihvIg+tJhoGjUsLPn6poJY9N5CnlPd91c2T18T/9zBtLxZSb1EhYxBRoZJtzScCaWlYLtktg==}
 
   pg-types@2.2.0:
     resolution: {integrity: sha512-qTAAlrEsl8s4OiEQY69wDvcMIdQN6wdz5ojQiOy6YRMuynxenON0O5oCpJI6lshc6scgAY8qvJ2On/p+CXY0GA==}
@@ -52368,7 +52365,7 @@ snapshots:
       '@types/d3-scale-chromatic': 3.1.0
       '@types/d3-selection': 3.0.11
       '@types/d3-shape': 3.1.6
-      '@types/d3-time': 2.1.4
+      '@types/d3-time': 3.0.4
       '@types/d3-time-format': 4.0.3
       '@types/d3-timer': 3.0.2
       '@types/d3-transition': 3.0.9
@@ -52656,7 +52653,7 @@ snapshots:
 
   '@types/pg-pool@2.0.4':
     dependencies:
-      '@types/pg': 8.6.1
+      '@types/pg': 8.16.0
 
   '@types/pg@8.16.0':
     dependencies:
@@ -52667,7 +52664,7 @@ snapshots:
   '@types/pg@8.6.1':
     dependencies:
       '@types/node': 20.12.12
-      pg-protocol: 1.6.1
+      pg-protocol: 1.11.0
       pg-types: 2.2.0
 
   '@types/plist@3.0.2':
@@ -56103,7 +56100,7 @@ snapshots:
       inherits: 2.0.4
       safe-buffer: 5.2.1
 
-  cipherscan@https://codeload.github.com/LedgerHQ/cipherscan/tar.gz/578d305a0de6e6b83c1e63b0b975e6bca7db725a:
+  cipherscan@https://codeload.github.com/LedgerHQ/cipherscan/tar.gz/2131ced0fdf4288a1e97e5bb4aa4270e38041145:
     dependencies:
       '@mayaprotocol/zcash-js': 1.0.7
       '@types/pg': 8.16.0
@@ -67103,8 +67100,6 @@ snapshots:
       pg: 8.17.1
 
   pg-protocol@1.11.0: {}
-
-  pg-protocol@1.6.1: {}
 
   pg-types@2.2.0:
     dependencies:
