@@ -361,9 +361,6 @@ patchedDependencies:
   buffer@6.0.3:
     hash: 42321bf7b7c77317e644bb216138271640fb39808e74312037dac216f4b9bc5d
     path: patches/buffer@6.0.3.patch
-  cipherscan@1.0.0:
-    hash: 970634046d12152f7cf273be0376c40f9107ffb96644421e6fee0294d259a0a8
-    path: patches/cipherscan@1.0.0.patch
   detox@20.46.0:
     hash: b7fe5cdd8646c24964cf1d3ab9e7a18465d5ac243ed898632769ddbb4796ec14
     path: patches/detox@20.46.0.patch
@@ -5211,8 +5208,8 @@ importers:
   libs/coin-modules/zcash-shielded:
     dependencies:
       cipherscan:
-        specifier: github:LedgerHQ/cipherscan#8c25aa05472c8153d5f801dc126bc0ae414444af
-        version: https://codeload.github.com/LedgerHQ/cipherscan/tar.gz/8c25aa05472c8153d5f801dc126bc0ae414444af(patch_hash=970634046d12152f7cf273be0376c40f9107ffb96644421e6fee0294d259a0a8)
+        specifier: github:LedgerHQ/cipherscan#LIVE-24171_fix_load_zcash_wasm_module
+        version: https://codeload.github.com/LedgerHQ/cipherscan/tar.gz/578d305a0de6e6b83c1e63b0b975e6bca7db725a
     devDependencies:
       '@swc/core':
         specifier: 'catalog:'
@@ -23269,8 +23266,8 @@ packages:
   cipher-base@1.0.4:
     resolution: {integrity: sha512-Kkht5ye6ZGmwv40uUDZztayT2ThLQGfnj/T71N/XzeZeo3nf8foyW7zGTsPYkEya3m5f3cAypH+qe7YOrM1U2Q==}
 
-  cipherscan@https://codeload.github.com/LedgerHQ/cipherscan/tar.gz/8c25aa05472c8153d5f801dc126bc0ae414444af:
-    resolution: {tarball: https://codeload.github.com/LedgerHQ/cipherscan/tar.gz/8c25aa05472c8153d5f801dc126bc0ae414444af}
+  cipherscan@https://codeload.github.com/LedgerHQ/cipherscan/tar.gz/578d305a0de6e6b83c1e63b0b975e6bca7db725a:
+    resolution: {tarball: https://codeload.github.com/LedgerHQ/cipherscan/tar.gz/578d305a0de6e6b83c1e63b0b975e6bca7db725a}
     version: 1.0.0
 
   citty@0.1.6:
@@ -56106,7 +56103,7 @@ snapshots:
       inherits: 2.0.4
       safe-buffer: 5.2.1
 
-  cipherscan@https://codeload.github.com/LedgerHQ/cipherscan/tar.gz/8c25aa05472c8153d5f801dc126bc0ae414444af(patch_hash=970634046d12152f7cf273be0376c40f9107ffb96644421e6fee0294d259a0a8):
+  cipherscan@https://codeload.github.com/LedgerHQ/cipherscan/tar.gz/578d305a0de6e6b83c1e63b0b975e6bca7db725a:
     dependencies:
       '@mayaprotocol/zcash-js': 1.0.7
       '@types/pg': 8.16.0

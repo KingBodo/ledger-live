@@ -64,6 +64,6 @@
     "jest": "catalog:"
   },
   "dependencies": {
-    "cipherscan": "github:LedgerHQ/cipherscan#8c25aa05472c8153d5f801dc126bc0ae414444af"
+    "cipherscan": "github:LedgerHQ/cipherscan#LIVE-24171_fix_load_zcash_wasm_module"
   }
 }
