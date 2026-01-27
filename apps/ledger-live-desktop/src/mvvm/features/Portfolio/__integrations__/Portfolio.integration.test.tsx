@@ -246,4 +246,24 @@ describe("PortfolioView", () => {
     render(<PortfolioView {...defaultProps} />);
     expect(screen.queryByTestId("balance-summary")).toBeNull();
   });
+
+  describe("AddAccount CTA", () => {
+    it("should render AddAccount CTA when user has zero accounts and Wallet 4.0 is enabled", () => {
+      render(<PortfolioView {...defaultProps} totalAccounts={0} isWallet40Enabled={true} />);
+
+      expect(screen.getByTestId("portfolio-add-account-button")).toBeVisible();
+    });
+
+    it("should not render AddAccount CTA when user has accounts", () => {
+      render(<PortfolioView {...defaultProps} totalAccounts={3} isWallet40Enabled={true} />);
+
+      expect(screen.queryByTestId("portfolio-add-account-button")).toBeNull();
+    });
+
+    it("should not render AddAccount CTA when Wallet 4.0 is disabled", () => {
+      render(<PortfolioView {...defaultProps} totalAccounts={0} isWallet40Enabled={false} />);
+
+      expect(screen.queryByTestId("portfolio-add-account-button")).toBeNull();
+    });
+  });
 });

@@ -37,12 +37,13 @@ export const useQuickActions = (): { hasAccount: boolean; actionsList: QuickActi
   const onReceive = useCallback(() => {
     maybeRedirectToAccounts();
 
-    if (!hasFunds) {
+    if (!hasAccount) {
       dispatch(openModal("MODAL_ADD_ACCOUNTS", undefined));
+      return;
     }
 
     dispatch(openModal("MODAL_RECEIVE", undefined));
-  }, [dispatch, maybeRedirectToAccounts, hasFunds]);
+  }, [dispatch, maybeRedirectToAccounts, hasAccount]);
 
   const onBuy = useCallback(() => {
     navigate("/exchange", {

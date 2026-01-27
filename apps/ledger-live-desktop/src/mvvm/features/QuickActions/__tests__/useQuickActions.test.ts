@@ -118,9 +118,9 @@ describe("useQuickActions", () => {
       expect(mockDispatch).toHaveBeenCalledWith(openModal("MODAL_RECEIVE", undefined));
     });
 
-    it("should open MODAL_ADD_ACCOUNTS when no funds", () => {
+    it("should open MODAL_ADD_ACCOUNTS when no accounts", () => {
       mockUseSelector.mockImplementation(selector => {
-        if (selector.toString().includes("areAccountsEmpty")) {
+        if (selector.toString().includes("hasAccounts")) {
           return false;
         }
         return false;
@@ -133,7 +133,6 @@ describe("useQuickActions", () => {
       });
 
       expect(mockDispatch).toHaveBeenCalledWith(openModal("MODAL_ADD_ACCOUNTS", undefined));
-      expect(mockDispatch).toHaveBeenCalledWith(openModal("MODAL_RECEIVE", undefined));
     });
 
     it("should not navigate when already on accounts page", () => {

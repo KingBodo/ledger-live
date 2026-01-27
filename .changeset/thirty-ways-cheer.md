@@ -2,4 +2,4 @@
 "ledger-live-desktop": minor
 ---
 
-feat(lwd): quick actions - trigger add account flow on click receive without funds
+feat(lwd): quick actions - add account flow when no accounts
