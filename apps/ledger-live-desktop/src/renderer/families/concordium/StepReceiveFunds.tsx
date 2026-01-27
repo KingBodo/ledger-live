@@ -5,7 +5,7 @@ import styled from "styled-components";
 import { Account } from "@ledgerhq/types-live";
 import { getMainAccount } from "@ledgerhq/live-common/account/index";
 import { getDefaultAccountName } from "@ledgerhq/live-wallet/accountName";
-import { getConcordiumNetwork } from "@ledgerhq/coin-concordium/network/utils";
+import { getDefaultExplorerView, getAddressExplorer } from "@ledgerhq/live-common/explorers";
 import { useMaybeAccountName } from "~/renderer/reducers/wallet";
 import Box from "~/renderer/components/Box";
 import Button from "~/renderer/components/Button";
@@ -100,8 +100,8 @@ const StepReceiveFunds = ({
   const address = mainAccount.freshAddress;
 
   const explorerUrl = useMemo(() => {
-    const network = getConcordiumNetwork(mainAccount.currency).toLowerCase();
-    return `https://ccdexplorer.io/${network}/account/${address}`;
+    const explorerView = getDefaultExplorerView(mainAccount.currency);
+    return getAddressExplorer(explorerView, address);
   }, [mainAccount.currency, address]);
 
   return (
@@ -126,7 +126,7 @@ const StepReceiveFunds = ({
           <Trans i18nKey="families.concordium.receive.messageIfSkipped" />{" "}
           <LinkWithExternalIcon
             style={{ display: "inline-flex" }}
-            onClick={() => openURL(explorerUrl)}
+            onClick={() => explorerUrl && openURL(explorerUrl)}
             label={<Trans i18nKey="families.concordium.receive.verifyLink" />}
           />
         </Alert>
