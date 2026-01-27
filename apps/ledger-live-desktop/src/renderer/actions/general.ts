@@ -22,6 +22,7 @@ import { osDarkModeSelector } from "~/renderer/reducers/application";
 import {
   counterValueCurrencySelector,
   getOrderAccounts,
+  selectedTimeRangeSelector,
   userThemeSelector,
 } from "~/renderer/reducers/settings";
 import { walletSelector } from "../reducers/wallet";
@@ -108,6 +109,7 @@ export const themeSelector = createSelector(
 export function useCalculateCountervaluesUserSettings() {
   const dispatch = useDispatch();
   const countervalue = useSelector(counterValueCurrencySelector);
+  const selectedTimeRange = useSelector(selectedTimeRangeSelector);
 
   // countervalues for top coins (market performance feature)
   const trackingPairsForTopCoins = useTopCoinsTrackingPairs(countervalue);
@@ -132,6 +134,7 @@ export function useCalculateCountervaluesUserSettings() {
           hourly: Number(granularitiesRatesConfig.params?.hourly),
         }
       : undefined;
+
     dispatch(
       countervaluesActions.COUNTERVALUES_USER_SETTINGS_SET({
         trackingPairs,
@@ -141,6 +144,7 @@ export function useCalculateCountervaluesUserSettings() {
           "config_countervalues_marketCapBatchingAfterRank",
         ),
         granularitiesRates,
+        selectedTimeRange,
       }),
     );
   }, [
@@ -149,5 +153,6 @@ export function useCalculateCountervaluesUserSettings() {
     extraSessionTrackingPairs,
     trackingPairsForTopCoins,
     trPairs,
+    selectedTimeRange,
   ]);
 }
