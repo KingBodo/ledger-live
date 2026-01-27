@@ -16,13 +16,12 @@ import fs from "fs";
 import path from "path";
 import { getCryptoCurrencyById } from "@ledgerhq/cryptoassets/currencies";
 import coinConfig from "../config";
-import type { SubmitCredentialRequest } from "../types/network";
-import type { ConcordiumCoinConfig } from "../types/config";
+import type { SubmitCredentialData } from "../types/network";
 import { submitCredential } from "./proxyClient";
 
 describe("submitCredential integration test", () => {
   let testCurrency: ReturnType<typeof getCryptoCurrencyById>;
-  let payload: SubmitCredentialRequest;
+  let payload: SubmitCredentialData;
 
   beforeAll(() => {
     // Get Concordium testnet currency
@@ -43,7 +42,7 @@ describe("submitCredential integration test", () => {
     const payloadPath = path.join(__dirname, "submitCredentialsPayload.json");
     const payloadContent = fs.readFileSync(payloadPath, "utf-8");
     // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-    payload = JSON.parse(payloadContent) as SubmitCredentialRequest;
+    payload = JSON.parse(payloadContent) as SubmitCredentialData;
   });
 
   it("should load payload from submitCredentialsPayload.json", () => {
@@ -55,7 +54,7 @@ describe("submitCredential integration test", () => {
     expect(payload.value.messageExpiry).not.toBeNull();
   });
 
-  it("should validate payload structure matches SubmitCredentialRequest type", () => {
+  it("should validate payload structure matches SubmitCredentialData type", () => {
     // Validate version
     expect(payload.v).toBe(0);
 
@@ -153,7 +152,7 @@ describe("submitCredential integration test", () => {
         messageExpiry: payload.value.messageExpiry,
       },
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    } as any as SubmitCredentialRequest;
+    } as any as SubmitCredentialData;
 
     await expect(submitCredential(testCurrency, invalidPayload)).rejects.toThrow();
   }, 30000);

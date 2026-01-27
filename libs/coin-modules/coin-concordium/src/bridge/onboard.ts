@@ -6,9 +6,9 @@ import { Observable } from "rxjs";
 import { CONCORDIUM_CHAIN_IDS, CONCORDIUM_ID_APP_MOBILE_HOST } from "../constants";
 import {
   deserializeCredentialDeploymentTransaction,
-  submitCredentialDeploymentTransaction,
-} from "../network/submitCredentialDeploymentTransaction";
-import { getConcordiumNetwork } from "../network/utils";
+  getConcordiumNetwork,
+  buildSubmitCredentialData,
+} from "../network/utils";
 import { getWalletConnect } from "../network/walletConnect";
 import { getPublicKey, signCredentialDeployment } from "../signer";
 import type { ConcordiumSigner } from "../types";
@@ -19,6 +19,7 @@ import {
   ConcordiumPairingProgress,
   ConcordiumPairingStatus,
 } from "../types/onboard";
+import { submitCredential } from "../network/proxyClient";
 
 export const buildOnboardAccount =
   (signerContext: SignerContext<ConcordiumSigner>) =>
@@ -53,16 +54,16 @@ export const buildOnboardAccount =
             );
           }
 
-          const createAccountMessage = walletConnect.getCreateAccountMessage(
-            publicKey,
-            "Create Concordium account from Ledger Live",
-          );
-
           const response = await walletConnect.requestCreateAccount({
             topic: session.topic,
             chainId,
             method: "create_account",
-            params: { message: createAccountMessage },
+            params: {
+              message: {
+                publicKey,
+                reason: "Create Concordium account from Ledger Live",
+              },
+            },
           });
 
           if (response.status === "error") {
@@ -94,19 +95,17 @@ export const buildOnboardAccount =
           const signature = await signCredentialDeployment(
             signerContext,
             deviceId,
-            account.freshAddressPath,
             credentialDeploymentTransaction,
+            account.freshAddressPath,
           );
 
-          if (!signature || !signature.length) {
+          if (!signature?.length) {
             throw new Error("Failed to obtain signature from device");
           }
 
-          await submitCredentialDeploymentTransaction(
-            credentialDeploymentTransaction,
-            signature,
-            currency,
-          );
+          const data = buildSubmitCredentialData(credentialDeploymentTransaction, signature);
+
+          await submitCredential(currency, data);
 
           const onboardResult: ConcordiumOnboardResult = {
             account: {
@@ -115,10 +114,10 @@ export const buildOnboardAccount =
               xpub: publicKey,
               seedIdentifier: publicKey,
               concordiumResources: {
-                credId: credentialDeploymentTransaction.unsignedCdi.credId,
+                credId: credentialDeploymentTransaction.credId,
                 credNumber,
                 identityIndex,
-                ipIdentity: credentialDeploymentTransaction.unsignedCdi.ipIdentity,
+                ipIdentity: credentialDeploymentTransaction.ipIdentity,
                 isOnboarded: true,
                 publicKey,
               },
@@ -127,7 +126,9 @@ export const buildOnboardAccount =
 
           o.next(onboardResult);
         } catch (error: unknown) {
-          console.error("buildOnboardAccount: error during onboarding", { error });
+          // eslint-disable-next-line no-console
+          console.log("buildOnboardAccount error", error);
+
           throw error;
         }
       }
@@ -135,8 +136,6 @@ export const buildOnboardAccount =
       main().then(
         () => o.complete(),
         error => {
-          console.error("buildOnboardAccount: main() error", { error });
-
           if (error instanceof TransportStatusError) {
             if (error.statusCode === 0x6985) {
               o.error(new UserRefusedOnDevice("errors.UserRefusedOnDevice.description"));
@@ -190,7 +189,8 @@ export const buildPairWalletConnect =
 
           o.next({ status: ConcordiumPairingStatus.SUCCESS, sessionTopic: session.topic });
         } catch (error: unknown) {
-          console.error("buildPairWalletConnect: error during pairing", { error });
+          // eslint-disable-next-line no-console
+          console.log("buildPairWalletConnect error", error);
           throw error;
         }
       }
@@ -198,8 +198,6 @@ export const buildPairWalletConnect =
       main().then(
         () => o.complete(),
         error => {
-          console.error("buildPairWalletConnect: main() error", { error });
-
           o.next({ status: ConcordiumPairingStatus.ERROR });
           o.error(error);
         },

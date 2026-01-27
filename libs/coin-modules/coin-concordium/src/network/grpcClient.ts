@@ -10,8 +10,6 @@ import {
   ConcordiumGRPCWebClient,
   CredentialRegistrationId,
   streamToList,
-  TransactionExpiry,
-  TransactionHash,
 } from "@ledgerhq/concordium-sdk-adapter";
 import type { CryptoCurrency } from "@ledgerhq/types-cryptoassets";
 import coinConfig from "../config";
@@ -94,16 +92,6 @@ export async function getBlockChainParameters(
 ): Promise<Awaited<ReturnType<ConcordiumGRPCWebClient["getBlockChainParameters"]>>> {
   return withClient(currency, async client => {
     return await client.getBlockChainParameters();
-  });
-}
-
-export async function sendCredentialDeploymentTransaction(
-  currency: CryptoCurrency,
-  payload: Uint8Array,
-  expiry: TransactionExpiry.Type,
-): Promise<TransactionHash.Type> {
-  return withClient(currency, async client => {
-    return client.sendCredentialDeploymentTransaction(payload, expiry);
   });
 }
 

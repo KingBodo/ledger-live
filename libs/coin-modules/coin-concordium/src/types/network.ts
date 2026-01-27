@@ -72,17 +72,8 @@ export interface SubmitTransferRequest {
 /**
  * Request payload for submitting a credential deployment transaction
  * PUT /v0/submitCredential
- *
- * The wallet-proxy expects a versioned payload structure:
- * {
- *   "v": 0,
- *   "value": {
- *     "credential": { ... },
- *     "messageExpiry": <bigint>
- *   }
- * }
  */
-export interface SubmitCredentialRequest {
+export interface SubmitCredentialData {
   v: number; // Version, should be 0
   value: {
     credential: {
@@ -208,4 +199,68 @@ export interface AccountTransactionsResponse {
   count: number;
   limit: number;
   order: "ascending" | "descending";
+}
+
+// ============================================================================
+// WalletConnect / IDApp SDK Types
+// ============================================================================
+
+export enum IDAppErrorCode {
+  AccountNotFound = 1,
+  AccountCreationFailed = 2,
+  NetworkError = 3,
+  InvalidInput = 4,
+  Unauthorized = 5,
+  Timeout = 6,
+  DuplicateAccountCreationRequest = 7,
+  RequestRejected = 8,
+  UnknownError = 99,
+}
+
+export interface IDAppError {
+  code: IDAppErrorCode;
+  details?: string;
+}
+
+export enum IDAppResponseStatus {
+  SUCCESS = "success",
+  ERROR = "error",
+}
+
+export interface CommitmentsRandomness {
+  idCredSecRand: string;
+  prfRand: string;
+  credCounterRand: string;
+  maxAccountsRand: string;
+  attributesRand: any;
+}
+
+export interface SerializedCredentialDeploymentTransaction {
+  expiry: number;
+  unsignedCdiStr: string;
+  randomness: CommitmentsRandomness;
+}
+
+export interface IDAppCreateAccountMessage {
+  publicKey: string;
+  reason: string;
+}
+
+export interface IDAppCreateAccountResponseMessage {
+  serializedCredentialDeploymentTransaction: SerializedCredentialDeploymentTransaction;
+  accountAddress: string;
+  identityIndex?: number;
+  credNumber?: number;
+}
+
+export interface IDAppCreateAccountResponse {
+  status: IDAppResponseStatus;
+  message: IDAppCreateAccountResponseMessage | IDAppError;
+}
+
+export interface IDAppCreateAccountParams {
+  topic: string;
+  chainId: string;
+  method: string;
+  params: { message: IDAppCreateAccountMessage };
 }

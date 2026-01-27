@@ -95,7 +95,7 @@ export const getAccountShape: GetAccountShape<ConcordiumAccount> = async info =>
     };
 
     return accountShape;
-  } catch (error) {
+  } catch (_error) {
     // No accounts found for this public key - return empty account shape. We're ready to create a new account.
     const newAccountShape = {
       balance,

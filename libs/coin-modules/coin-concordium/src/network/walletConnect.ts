@@ -1,11 +1,7 @@
 import SignClient from "@walletconnect/sign-client";
 import type { SessionTypes } from "@walletconnect/types";
-import type {
-  IDAppCreateAccountMessage,
-  IDAppCreateAccountParams,
-  IDAppCreateAccountResponse,
-  ConcordiumNetwork,
-} from "../types";
+import type { ConcordiumNetwork } from "../types";
+import type { IDAppCreateAccountParams, IDAppCreateAccountResponse } from "../types/network";
 import { CONCORDIUM_CHAIN_IDS } from "../constants";
 
 const CLIENT_CONFIG = {
@@ -17,7 +13,7 @@ const CLIENT_CONFIG = {
     name: "Ledger Live – Concordium",
     description: "Concordium IDApp SDK integration",
     url: "https://www.ledger.com",
-    icons: ["https://www.ledger.com/wp-content/uploads/2021/03/favicon-192x192-1.png"] as string[],
+    icons: ["https://ledger-wp-website-s3-prd.ledger.com/uploads/2021/11/Ledger_favicon.png"],
   },
 };
 
@@ -107,13 +103,6 @@ export class ConcordiumWalletConnect {
     } catch (error) {
       console.error("[ConcordiumWalletConnect] Error disconnecting all sessions:", error);
     }
-  }
-
-  getCreateAccountMessage(publicKey: string, reason: string): IDAppCreateAccountMessage {
-    return {
-      publicKey,
-      reason,
-    };
   }
 
   async requestCreateAccount(

@@ -12,7 +12,7 @@ import type {
   VerifyAddressResponse,
   AccountTransaction,
   CredentialDeploymentTransaction,
-  SignCredentialDeploymentMetadata,
+  IdOwnershipProofs,
 } from "@ledgerhq/hw-app-concordium/lib/types";
 import type { ConcordiumSigner } from "../types/signer";
 
@@ -89,21 +89,26 @@ export function createMockSigner(keyPair: ConcordiumTestKeyPair): ConcordiumSign
       return keyPair.publicKeyHex;
     },
 
-    signTransfer: async (txn: AccountTransaction, path: string): Promise<string> => {
+    signTransfer: async (tx: AccountTransaction, path: string): Promise<string> => {
       const serializedTx = JSON.stringify({
-        transaction: txn,
+        transaction: tx,
         path,
       });
       return keyPair.sign(serializedTx);
     },
 
     signCredentialDeployment: async (
-      payload: CredentialDeploymentTransaction,
+      tx: CredentialDeploymentTransaction,
       path: string,
-      _metadata?: SignCredentialDeploymentMetadata,
     ): Promise<string> => {
+      // Mock signing - in real implementation, device would serialize proofs as part of hash
+      // For testing, we serialize the entire transaction structure
       const serializedTx = JSON.stringify({
-        transaction: payload,
+        transaction: {
+          ...tx,
+          // Serialize proofs for consistent hashing in mock
+          proofs: JSON.stringify(tx.proofs),
+        },
         path,
       });
       return keyPair.sign(serializedTx);

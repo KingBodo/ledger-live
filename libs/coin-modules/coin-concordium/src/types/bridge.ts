@@ -28,18 +28,6 @@ export interface ConcordiumCurrencyBridge extends CurrencyBridge {
   ) => Observable<ConcordiumOnboardProgress | ConcordiumOnboardResult>;
 }
 
-export type NetworkInfo = {
-  family: "concordium";
-  serverFee: BigNumber;
-  baseReserve: BigNumber;
-};
-
-export type NetworkInfoRaw = {
-  family: "concordium";
-  serverFee: string;
-  baseReserve: string;
-};
-
 export type Transaction = TransactionCommon & {
   family: "concordium";
   fee: BigNumber | null | undefined;
@@ -81,15 +69,4 @@ export type ConcordiumAccount = Account & {
 
 export type ConcordiumAccountRaw = AccountRaw & {
   concordiumResources: ConcordiumResourcesRaw;
-};
-
-export type ConcordiumTransaction = {
-  TransactionType: "Payment";
-  Account: string;
-  Amount: string;
-  Destination: string;
-  Fee: string;
-  Sequence: number;
-  SigningPubKey?: string;
-  TxnSignature?: string;
 };

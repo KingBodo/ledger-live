@@ -11,7 +11,7 @@ import type {
   AccountTransactionsResponse,
   IdentityProvider,
   PublicKeyAccountsResponse,
-  SubmitCredentialRequest,
+  SubmitCredentialData,
   SubmitTransferRequest,
   TransactionQueryParams,
   TransactionType,
@@ -255,20 +255,21 @@ export async function submitTransfer(
  * PUT /v0/submitCredential/
  *
  * @param currency - The Concordium currency
- * @param credentialData - The credential deployment data in proxy format
+ * @param data - The credential deployment data in proxy format
  * @returns Submission ID that can be used to check status via getSubmissionStatus
  */
 export async function submitCredential(
   currency: CryptoCurrency,
-  credentialData: SubmitCredentialRequest,
+  data: SubmitCredentialData,
 ): Promise<{ submissionId: string }> {
   return withClient(currency, async client => {
-    const request: LiveNetworkRequest<SubmitCredentialRequest> = {
+    const request: LiveNetworkRequest<SubmitCredentialData> = {
       method: "PUT",
       url: "/v0/submitCredential/",
-      data: credentialData,
+      data: data,
     };
-    return client.request<{ submissionId: string }, SubmitCredentialRequest>(request);
+
+    return client.request<{ submissionId: string }, SubmitCredentialData>(request);
   });
 }
 

@@ -3,7 +3,6 @@ import type {
   VerifyAddressResponse,
   AccountTransaction,
   CredentialDeploymentTransaction,
-  SignCredentialDeploymentMetadata,
 } from "@ledgerhq/hw-app-concordium/lib/types";
 
 /**
@@ -36,16 +35,13 @@ export interface ConcordiumSigner {
   /**
    * Sign an account transaction (hw-app format).
    */
-  signTransfer(txn: AccountTransaction, path: string): Promise<string>;
+  signTransfer(tx: AccountTransaction, path: string): Promise<string>;
 
   /**
    * Sign a credential deployment transaction (hw-app format).
+   * Always creates credentials for new accounts on existing identities.
    */
-  signCredentialDeployment(
-    payload: CredentialDeploymentTransaction,
-    path: string,
-    metadata?: SignCredentialDeploymentMetadata,
-  ): Promise<string>;
+  signCredentialDeployment(tx: CredentialDeploymentTransaction, path: string): Promise<string>;
 
   /**
    * Verify account address on device.
