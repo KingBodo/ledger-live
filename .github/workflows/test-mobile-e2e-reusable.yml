@@ -143,7 +143,7 @@ jobs:
 
       - name: Generate shards matrix and test files
         id: generate-shards
-        uses: LedgerHQ/ledger-live/tools/actions/composites/generate-shards-matrix@develop
+        uses: LedgerHQ/ledger-live/tools/actions/composites/generate-shards-matrix@support/support/qaa-918-testing
         with:
           test_directory: e2e/mobile
           test_filter: ${{ inputs.test_filter || '' }}
@@ -317,7 +317,7 @@ jobs:
 
       - name: Generate timing-based shards
         id: timing-shards
-        uses: LedgerHQ/ledger-live/tools/actions/composites/generate-timing-shards@develop
+        uses: LedgerHQ/ledger-live/tools/actions/composites/generate-timing-shards@support/support/qaa-918-testing
         with:
           test_filter: ${{ needs.determine-builds.outputs.test_files_for_sharding || inputs.test_filter || '' }}
           test_directory: e2e/mobile
@@ -556,7 +556,7 @@ jobs:
 
       - name: Generate timing-based shards
         id: timing-shards
-        uses: LedgerHQ/ledger-live/tools/actions/composites/generate-timing-shards@develop
+        uses: LedgerHQ/ledger-live/tools/actions/composites/generate-timing-shards@support/support/qaa-918-testing
         with:
           test_filter: ${{ needs.determine-builds.outputs.test_files_for_sharding || inputs.test_filter || '' }}
           test_directory: e2e/mobile
