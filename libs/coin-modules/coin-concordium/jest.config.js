@@ -14,6 +14,18 @@ module.exports = {
   ],
   coverageReporters: ["json", ["lcov", { file: "lcov.info", projectRoot: "../../../" }], "text"],
   testPathIgnorePatterns: ["lib/", "lib-es/", ".*\\.integ\\.test\\.[tj]s"],
+  transformIgnorePatterns: [
+    "node_modules/(?!(@walletconnect)/)",
+  ],
+  globals: {
+    "ts-jest": {
+      isolatedModules: true,
+      tsconfig: {
+        module: "commonjs",
+        moduleResolution: "node",
+      },
+    },
+  },
   workerThreads: false,
   maxWorkers: 1,
   reporters: [

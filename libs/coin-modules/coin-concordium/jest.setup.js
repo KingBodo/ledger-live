@@ -7,3 +7,9 @@ global.document = {
 global.location = {
   href: "http://localhost/",
 };
+
+// Mock WalletConnect ESM-only packages for Jest
+jest.mock("@walletconnect/sign-client", () => ({
+  __esModule: true,
+  default: jest.fn(),
+}));

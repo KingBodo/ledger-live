@@ -77,16 +77,6 @@ export async function getLastBlock(currency: CryptoCurrency): Promise<{
   });
 }
 
-export async function getAccountInfo(
-  currency: CryptoCurrency,
-  credId: string,
-): Promise<Awaited<ReturnType<ConcordiumGRPCWebClient["getAccountInfo"]>>> {
-  const credentialRegistrationId = CredentialRegistrationId.fromHexString(credId);
-  return withClient(currency, async client => {
-    return await client.getAccountInfo(credentialRegistrationId);
-  });
-}
-
 export async function getBlockChainParameters(
   currency: CryptoCurrency,
 ): Promise<Awaited<ReturnType<ConcordiumGRPCWebClient["getBlockChainParameters"]>>> {
