@@ -6,6 +6,20 @@ import ZcashWASM, { DecryptedOutput } from "cipherscan/packages/zcash-decoder";
 
 export default class ZCash {
   static readonly AVERAGE_BLOCK_SYNC_TIME_MS = 5;
+  private _wasm?: ZcashWASM = undefined;
+
+  /**
+   * Loads the Zcash WASM library.
+   *
+   * @returns {Promise<ZcashWASM>}
+   */
+  private async wasm(): Promise<ZcashWASM> {
+    if (!this._wasm) {
+      this._wasm = await ZcashWASM.init();
+    }
+
+    return this._wasm;
+  }
 
   /**
    * Estimates sync time given a start and an end block.
@@ -30,14 +44,14 @@ export default class ZCash {
     viewingKey: string,
   ): Promise<DecryptedOutput> {
     // Initialize WASM module
-    const wasm = await ZcashWASM.init();
-    const result = await wasm.decryptMemo(rawHexTransaction, viewingKey);
+    const zcashWASM = await this.wasm();
+    const result = await zcashWASM.decryptMemo(rawHexTransaction, viewingKey);
 
     return result;
   }
 
   /**
-   * Finds the lowest block height correspondent to a given timestamp
+   * Finds the lowest block height correspondent to a given timestamp.
    *
    * @param {number} timestamp
    * @return {Promise<number>} a block height
